@@ -16,7 +16,7 @@ $intro = [
   <meta name="theme-color" content="#062b49">
   <meta name="description" content="<?= e(strip_tags($intro[2])) ?>">
   <title><?= e($pages[$page] ?? 'Página não encontrada | Rede Fonte') ?></title>
-  <link rel="icon" type="image/png" href="assets/images/rede-fonte-logo.png">
+  <link rel="icon" type="image/png" href="assets/images/brand/rede-fonte-logo.png">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/experience.css">
   <script src="assets/js/site.js" defer></script>
@@ -24,10 +24,10 @@ $intro = [
 <body class="institutional-page page-<?= e($page) ?>">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="edition"><div class="container"><span>REDE FONTE <span class="edition-divider">/</span> INFORMAÇÃO, EDUCAÇÃO E FÉ</span><span class="preview-label">PROPOSTA EM APRESENTAÇÃO</span></div></div>
-<?php require __DIR__ . '/header.php'; ?>
+<?php require __DIR__ . '/../partials/header.php'; ?>
 <main id="conteudo">
   <section class="institutional-hero">
-    <div class="container"><nav class="breadcrumbs" aria-label="Você está aqui"><a href="<?= e(page_url()) ?>">Início</a><span aria-hidden="true">/</span><span><?= e($intro[0]) ?></span></nav><div class="institutional-hero-layout"><div><p class="eyebrow"><?= e($intro[0]) ?></p><h1><?= $intro[1] ?></h1><p class="institutional-lead"><?= e($intro[2]) ?></p></div><div class="brand-sculpture" aria-hidden="true"><div></div><div></div><img src="assets/images/rede-fonte-logo.png" alt="" width="326" height="100"></div></div></div>
+    <div class="container"><nav class="breadcrumbs" aria-label="Você está aqui"><a href="<?= e(page_url()) ?>">Início</a><span aria-hidden="true">/</span><span><?= e($intro[0]) ?></span></nav><div class="institutional-hero-layout"><div><p class="eyebrow"><?= e($intro[0]) ?></p><h1><?= $intro[1] ?></h1><p class="institutional-lead"><?= e($intro[2]) ?></p></div><div class="brand-sculpture" aria-hidden="true"><div></div><div></div><img src="assets/images/brand/rede-fonte-logo.png" alt="" width="326" height="100"></div></div></div>
   </section>
   <?php if ($page === 'rede'): ?>
   <section class="container section about-story reveal"><p class="eyebrow">QUEM SOMOS</p><h2>Um propósito que<br>atravessa <span class="outline-word">telas.</span></h2><div><p class="large-copy">A Rede Fonte é uma rede de comunicação de fundamentos cristãos, com atuação na televisão e nas plataformas digitais.</p><p>Informação e educação se encontram em uma programação diversa. A emissora informa presença em Goiás e no Distrito Federal, além de distribuição por parabólica, televisão por assinatura e meios digitais.</p><p class="content-note">A disponibilidade de sinal em cada localidade deve ser confirmada diretamente com a emissora.</p><a class="text-link" href="<?= e(page_url('tv')) ?>">Conheça a Fonte TV <span aria-hidden="true">↗</span></a></div></section>
@@ -47,6 +47,6 @@ $intro = [
   <?php endif; ?>
   <?php if ($intro[3] !== ''): ?><div class="container source-reference"><span>Informações institucionais reescritas a partir do site oficial da Rede Fonte.</span><a href="<?= e($intro[3]) ?>" target="_blank" rel="noopener noreferrer">Consultar fonte ↗</a></div><?php endif; ?>
 </main>
-<?php require __DIR__ . '/footer.php'; ?>
+<?php require __DIR__ . '/../partials/footer.php'; ?>
 </body>
 </html>

@@ -14,7 +14,7 @@ A lista de programas reproduz os títulos publicados na página da TV, sem presu
 
 ## Logo
 
-`public/assets/images/rede-fonte-logo.png` é cópia do PNG fornecido pelo cliente nesta conversa. A marca foi preservada, sem redesenho, recoloração ou deformação. A imagem enviada é pequena (163 × 50 pixels); o uso principal mantém essas dimensões. A marca aparece ampliada apenas como elemento decorativo nas aberturas institucionais. Um arquivo vetorial oficial pode melhorar esse uso futuro, mas não impede a apresentação.
+`public/assets/images/brand/rede-fonte-logo.png` é cópia do PNG fornecido pelo cliente nesta conversa. A marca foi preservada, sem redesenho, recoloração ou deformação. A imagem enviada é pequena (163 × 50 pixels); o uso principal mantém essas dimensões. A marca aparece ampliada apenas como elemento decorativo nas aberturas institucionais. Um arquivo vetorial oficial pode melhorar esse uso futuro, mas não impede a apresentação.
 
 ## Contato
 

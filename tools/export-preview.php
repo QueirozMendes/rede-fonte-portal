@@ -13,12 +13,12 @@ if (!is_dir($outputDirectory)) {
     fwrite(STDERR, "A pasta de destino não existe.\n");
     exit(1);
 }
-$image = 'data:image/webp;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/studio-conceito.webp'));
-$logo = 'data:image/png;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/rede-fonte-logo.png'));
+$image = 'data:image/webp;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/hero/studio-conceito.webp'));
+$logo = 'data:image/png;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/brand/rede-fonte-logo.png'));
 $css = file_get_contents($root . '/public/assets/css/site.css');
 $experience = file_get_contents($root . '/public/assets/css/experience.css');
-$css = str_replace('../images/studio-conceito.webp', $image, $css);
-$experience = str_replace('../images/studio-conceito.webp', $image, $experience);
+$css = str_replace('../images/hero/studio-conceito.webp', $image, $css);
+$experience = str_replace('../images/hero/studio-conceito.webp', $image, $experience);
 $js = file_get_contents($root . '/public/assets/js/site.js');
 $exportPaths = ['inicio' => basename($destination), 'rede' => 'rede.html', 'tv' => 'tv.html', 'anuncie' => 'anuncie.html', 'contato' => 'contato.html'];
 foreach ($exportPaths as $pageKey => $filename) {
@@ -26,8 +26,8 @@ foreach ($exportPaths as $pageKey => $filename) {
     ob_start();
     require $root . '/public/index.php';
     $html = ob_get_clean();
-    $html = str_replace('assets/images/rede-fonte-logo.png', $logo, $html);
-    $html = str_replace('  <link rel="preload" as="image" href="assets/images/studio-conceito.webp">', '', $html);
+    $html = str_replace('assets/images/brand/rede-fonte-logo.png', $logo, $html);
+    $html = str_replace('  <link rel="preload" as="image" href="assets/images/hero/studio-conceito.webp">', '', $html);
     $html = str_replace('<link rel="stylesheet" href="assets/css/site.css">', '<style>' . $css . '</style>', $html);
     $html = str_replace('<link rel="stylesheet" href="assets/css/experience.css">', '<style>' . $experience . '</style>', $html);
     $html = str_replace('<script src="assets/js/site.js" defer></script>', '', $html);

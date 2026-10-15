@@ -1,6 +1,6 @@
 # Arte da proposta
 
-Arquivo utilizado: `public/assets/images/studio-conceito.webp`.
+Arquivo utilizado: `public/assets/images/hero/studio-conceito.webp`.
 
 Criado com a ferramenta integrada ImageGen, depois convertido para WebP para reduzir o peso da página. Sem referências fotográficas da emissora, sem pessoas, marcas ou logotipos. Uso ilustrativo identificado no portal. A imagem não representa instalações oficiais da Fonte TV.
 

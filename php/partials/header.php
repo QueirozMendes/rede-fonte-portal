@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand brand-official" href="<?= e(page_url()) ?>" aria-label="Rede Fonte — início"><img src="assets/images/rede-fonte-logo.png" alt="Rede Fonte" width="163" height="50"><span class="brand-context">TV & INSTITUCIONAL</span></a>
+    <a class="brand brand-official" href="<?= e(page_url()) ?>" aria-label="Rede Fonte — início"><img src="assets/images/brand/rede-fonte-logo.png" alt="Rede Fonte" width="163" height="50"><span class="brand-context">TV & INSTITUCIONAL</span></a>
     <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="Navegação principal">
       <a href="<?= e(page_url()) ?>" <?= $page === 'inicio' ? 'aria-current="page"' : '' ?>>Início</a>

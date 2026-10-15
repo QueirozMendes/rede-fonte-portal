@@ -6,7 +6,7 @@ function e(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-$content = require __DIR__ . '/content.php';
+$content = require __DIR__ . '/data/content.php';
 
 function page_url(string $page = 'inicio', string $anchor = ''): string
 {

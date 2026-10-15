@@ -47,7 +47,7 @@ foreach ($renderedPages as $rendered) {
 $checks['Catálogo oficial completo'] = substr_count($renderedPages['tv'], 'data-program=') === 25;
 $checks['Contato correto'] = str_contains($renderedPages['contato'], 'tel:+556232541051');
 $checks['Comercial correto'] = str_contains($renderedPages['anuncie'], 'comercial@sistemafonte.com.br') && str_contains($renderedPages['anuncie'], 'tel:+556232541024');
-$checks['Logo oficial utilizada'] = str_contains($html, 'src="assets/images/rede-fonte-logo.png"');
+$checks['Logo oficial utilizada'] = str_contains($html, 'src="assets/images/brand/rede-fonte-logo.png"');
 $_GET['pagina'] = '../config/database.php';
 ob_start();
 require dirname(__DIR__) . '/public/index.php';

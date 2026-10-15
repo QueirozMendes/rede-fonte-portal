@@ -37,10 +37,12 @@ A seleção de página usa uma lista fechada e responde 404 para rotas desconhec
 
 ## Estrutura
 
-- `public/`: entrada web e assets locais.
-- `app/`: bootstrap, URLs, escape HTML e dados de conteúdo.
-- `templates/`: cabeçalho, rodapé e páginas institucionais.
-- `config/database.php`: fábrica PDO para uma futura camada de dados; a home não chama o banco.
+- `public/`: entrada web mínima; é a raiz pública do servidor.
+- `public/assets/images/brand/` e `hero/`: marca e imagem da abertura.
+- `public/assets/css/`: arquivos de estilo separados.
+- `public/assets/js/`: JavaScript do navegador.
+- `php/`: todo o PHP interno, separado em `config/`, `data/`, `pages/` e `partials/`.
+- `php/config/database.php`: fábrica PDO para uma futura camada de dados; a home não chama o banco.
 - `database/schema.sql`: MySQL 8+ para programas, horários e notícias, sem seeds fictícias.
 - `tools/export-preview.php`: apresentação HTML offline com páginas ligadas entre si.
 - `tests/smoke.php`: renderização, URLs internas, assets, catálogo e rota 404.
@@ -69,4 +71,8 @@ Player oficial, horários e sinopses atualizados, fotos autorizadas de programas
 
 ## MySQL futuro
 
-Criar uma base, aplicar `database/schema.sql` e definir no ambiente as variáveis de `.env.example` (não há carregamento automático de `.env`). Usar a fábrica retornada por `config/database.php` com consultas preparadas na camada de acesso a dados futura. Não salvar credenciais no repositório. Datas editoriais devem ser armazenadas em UTC; a grade mantém fuso explícito. A futura camada de programação deve tratar horários que atravessam a meia-noite. Não há administração ou autenticação nesta entrega.
+Criar uma base, aplicar `database/schema.sql` e definir no ambiente as variáveis de `.env.example` (não há carregamento automático de `.env`). Usar a fábrica retornada por `php/config/database.php` com consultas preparadas na camada de acesso a dados futura. Não salvar credenciais no repositório. Datas editoriais devem ser armazenadas em UTC; a grade mantém fuso explícito. A futura camada de programação deve tratar horários que atravessam a meia-noite. Não há administração ou autenticação nesta entrega.
+
+## Padrão permanente de organização
+
+A árvore completa e as orientações para hospedagem estão em `docs/estrutura.md`. O arquivo `AGENTS.md` registra a preferência do cliente para manter essa separação em todas as próximas alterações. O código do servidor fica fora de `public/`; imagens, CSS e JavaScript ficam em pastas próprias. A apresentação offline continua sendo um artefato exportado, sem alterar essa organização.

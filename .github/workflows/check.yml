@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validar sintaxe PHP
-        run: find app config public templates tests tools -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find php public tests tools -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Verificar página e placeholders
         run: php tests/smoke.php
       - name: Verificar JavaScript
