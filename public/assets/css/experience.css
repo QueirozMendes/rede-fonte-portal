@@ -279,12 +279,12 @@ html.reduce-motion { scroll-behavior: auto; }
 html.reduce-motion *, html.reduce-motion *:before, html.reduce-motion *:after { animation: none !important; transition: none !important; }
 html.reduce-motion::view-transition-group(*), html.reduce-motion::view-transition-old(*), html.reduce-motion::view-transition-new(*) { animation: none !important; }
 
-/* Faixa tipográfica decorativa e leitura da página. */
-@keyframes beliefs-flow { to { transform: translateX(-50%); } }
-.beliefs-ribbon { overflow: hidden; padding-block: 25px; border-bottom: 1px solid var(--line); background: #f1f5f4; }
-.beliefs-track { display: flex; width: max-content; animation: beliefs-flow 38s linear infinite; }
-.beliefs-track > span { white-space: nowrap; font-size: clamp(32px, 4vw, 58px); font-weight: 350; line-height: 1.2; letter-spacing: -2px; color: #6e9595; }
-.beliefs-track i { font-style: normal; font-size: .6em; vertical-align: 10%; color: #4a7c82; padding-inline: 24px; }
-.beliefs-ribbon:hover .beliefs-track { animation-play-state: paused; }
+/* Progressão de leitura e passagem direta entre as seções. */
 .site-header:after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #83e0d1, #e8b778); transform-origin: left; transform: scaleX(var(--read-progress, 0)); pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .beliefs-track { animation: none !important; } }
+
+.brand-manifesto { padding-bottom: 56px; }
+.brand-manifesto + .live-section { padding-top: 56px; }
+@media (max-width: 600px) {
+  .brand-manifesto { padding-bottom: 40px; }
+  .brand-manifesto + .live-section { padding-top: 40px; }
+}

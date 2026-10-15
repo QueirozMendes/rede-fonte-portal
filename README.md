@@ -27,7 +27,7 @@ A seleção de página usa uma lista fechada e responde 404 para rotas desconhec
 ## Experiência
 
 - Cabeçalho fixo com menu institucional expansível, teclado e Escape; navegação útil sem JavaScript.
-- Imagem conceitual otimizada em WebP, faixa tipográfica em movimento, revelações durante leitura, órbitas e realces interativos.
+- Imagem conceitual otimizada em WebP, revelações durante leitura, órbitas e realces interativos.
 - Transições entre páginas em navegadores compatíveis com View Transitions; navegação normal nos demais.
 - Preferência `prefers-reduced-motion` respeitada e controle adicional no rodapé. Somente essa preferência visual pode ser salva localmente.
 - Player placeholder sem URL ou reprodução fictícia; modo ampliado e Escape.

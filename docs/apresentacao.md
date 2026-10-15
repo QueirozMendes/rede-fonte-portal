@@ -15,7 +15,7 @@ Extraia todo o ZIP para uma pasta. Abra `fonte-tv-apresentacao.html` no navegado
 
 ## Animações
 
-A proposta inclui movimento suave na abertura, faixa tipográfica, revelações de conteúdo, órbitas decorativas, realces nos cards e transições entre páginas nos navegadores compatíveis. Se o sistema estiver configurado para reduzir movimento, o site respeita essa preferência. O rodapé permite reduzir as animações manualmente.
+A proposta inclui movimento suave na abertura, revelações de conteúdo, órbitas decorativas, realces nos cards e transições entre páginas nos navegadores compatíveis. Se o sistema estiver configurado para reduzir movimento, o site respeita essa preferência. O rodapé permite reduzir as animações manualmente.
 
 ## O que precisa ser confirmado
 
