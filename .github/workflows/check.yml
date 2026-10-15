@@ -1,0 +1,13 @@
+name: Verificar PHP
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar sintaxe PHP
+        run: find app config public templates tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Verificar página e placeholders
+        run: php tests/smoke.php

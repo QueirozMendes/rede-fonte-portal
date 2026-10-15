@@ -1,3 +1,9 @@
+# Segredos e dependências locais
+.env
+.env.*
+!.env.example
+.DS_Store
+
 # CakePHP 3
 
 /vendor/*
