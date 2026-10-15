@@ -16,6 +16,14 @@ preg_match_all('/\bid="([^"]+)"/', $html, $ids);
 preg_match_all('/href="#([^"]+)"/', $html, $anchors);
 $checks['Âncoras válidas'] = count(array_diff($anchors[1], $ids[1])) === 0;
 $checks['IDs únicos'] = count($ids[1]) === count(array_unique($ids[1]));
+preg_match_all('/(?:href|src)="(assets\/[^"?#]+)"/', $html, $assets);
+$checks['Arquivos locais presentes'] = true;
+foreach ($assets[1] as $asset) {
+    if (!is_file(dirname(__DIR__) . '/public/' . $asset)) {
+        $checks['Arquivos locais presentes'] = false;
+    }
+}
+$checks['Arte conceitual identificada'] = str_contains($html, 'não representa instalações oficiais');
 foreach ($checks as $name => $passed) {
     echo ($passed ? 'PASS ' : 'FAIL ') . $name . PHP_EOL;
 }

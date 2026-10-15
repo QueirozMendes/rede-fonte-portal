@@ -38,3 +38,15 @@ php tests/smoke.php
 ```
 
 Validar também cada arquivo com `php -l`. O workflow do GitHub executa essas verificações em pushes e pull requests. Revisão manual em 390px, 768px e 1440px: teclado, menu com Escape, seleção dos sete dias, leitura sem JavaScript e ausência de rolagem horizontal da página (a lista de dias pode rolar).
+
+## Versão para apresentação
+
+A home ganhou abertura com imagem conceitual original, navegação fixa, atalhos, modo ampliado do player, seleção de dia por teclado, faixas demonstrativas da grade, blocos editoriais e artes de programa. O modo ampliado muda apenas o tamanho do espaço do player; não reproduz conteúdo nem simula transmissão.
+
+Para gerar um único HTML que abre offline, sem servidor, PHP ou arquivos auxiliares:
+
+```sh
+php tools/export-preview.php /caminho/fonte-tv-apresentacao.html
+```
+
+O exportador incorpora CSS, JavaScript, favicon e a imagem em um arquivo independente. Execute novamente após alterações. O PHP continua sendo a versão principal do projeto. Consulte `docs/apresentacao.md` para o roteiro da reunião e `docs/arte-conceitual.md` para origem e prompt da arte. As faixas de manhã, tarde e noite são estrutura visual sem programas e horários confirmados.
