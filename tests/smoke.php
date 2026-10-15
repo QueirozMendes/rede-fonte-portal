@@ -24,6 +24,37 @@ foreach ($assets[1] as $asset) {
     }
 }
 $checks['Arte conceitual identificada'] = str_contains($html, 'não representa instalações oficiais');
+$renderedPages = ['inicio' => $html];
+foreach (['rede', 'tv', 'anuncie', 'contato'] as $route) {
+    $_GET['pagina'] = $route;
+    ob_start();
+    require dirname(__DIR__) . '/public/index.php';
+    $renderedPages[$route] = ob_get_clean();
+    $checks['Página ' . $route . ' renderiza'] = str_contains($renderedPages[$route], '<main id="conteudo">') && !str_contains($renderedPages[$route], 'Fonte FM');
+}
+$checks['Links internos e âncoras entre páginas'] = true;
+foreach ($renderedPages as $rendered) {
+    preg_match_all('/href="(index\.php[^\"]*)"/', $rendered, $links);
+    foreach ($links[1] as $link) {
+        $parts = parse_url(html_entity_decode($link, ENT_QUOTES, 'UTF-8'));
+        parse_str($parts['query'] ?? '', $query);
+        $target = $query['pagina'] ?? 'inicio';
+        if (!isset($renderedPages[$target]) || (isset($parts['fragment']) && !str_contains($renderedPages[$target], 'id="' . $parts['fragment'] . '"'))) {
+            $checks['Links internos e âncoras entre páginas'] = false;
+        }
+    }
+}
+$checks['Catálogo oficial completo'] = substr_count($renderedPages['tv'], 'data-program=') === 25;
+$checks['Contato correto'] = str_contains($renderedPages['contato'], 'tel:+556232541051');
+$checks['Comercial correto'] = str_contains($renderedPages['anuncie'], 'comercial@sistemafonte.com.br') && str_contains($renderedPages['anuncie'], 'tel:+556232541024');
+$checks['Logo oficial utilizada'] = str_contains($html, 'src="assets/images/rede-fonte-logo.png"');
+$_GET['pagina'] = '../config/database.php';
+ob_start();
+require dirname(__DIR__) . '/public/index.php';
+$invalidPage = ob_get_clean();
+$checks['Rota desconhecida retorna 404'] = http_response_code() === 404 && str_contains($invalidPage, 'Página não encontrada') && !str_contains($invalidPage, 'DB_PASSWORD');
+unset($_GET['pagina']);
+http_response_code(200);
 foreach ($checks as $name => $passed) {
     echo ($passed ? 'PASS ' : 'FAIL ') . $name . PHP_EOL;
 }

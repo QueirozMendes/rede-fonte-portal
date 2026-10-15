@@ -1,9 +1,9 @@
 <footer>
   <div class="container footer-top">
-    <div class="footer-brand"><a class="brand" href="#conteudo" aria-label="Fonte TV — voltar ao início">fonte<span>TV</span><i aria-hidden="true"></i></a><p>A gente se encontra aqui.</p></div>
-    <div class="footer-about"><span class="eyebrow">UM NOVO OLHAR</span><p>Transmissão, histórias e conexões.<br>O novo espaço digital da Fonte TV.</p></div>
-    <nav aria-label="Navegação do rodapé"><a href="#ao-vivo">Transmissão</a><a href="#programacao">Programação</a><a href="#noticias">Notícias</a><a href="#programas">Programas</a></nav>
+    <div class="footer-brand"><a class="brand brand-official" href="<?= e(page_url()) ?>" aria-label="Rede Fonte — início"><img src="assets/images/rede-fonte-logo.png" alt="Rede Fonte" width="163" height="50"></a><p>Informação, educação e fé.</p></div>
+    <div class="footer-about"><span class="eyebrow">A GENTE SE ENCONTRA AQUI</span><p>Rua F-52, 120, Lt 5/18 · Setor Faiçalville<br>Goiânia – GO · CEP 74.350-450</p><a href="mailto:contato@redefonte.com">contato@redefonte.com</a></div>
+    <nav aria-label="Navegação do rodapé"><a href="<?= e(page_url('rede')) ?>">A Rede Fonte</a><a href="<?= e(page_url('tv')) ?>">Fonte TV</a><a href="<?= e(page_url('anuncie')) ?>">Anuncie</a><a href="<?= e(page_url('contato')) ?>">Contato</a></nav>
     <a class="back-top" href="#conteudo" aria-label="Voltar ao topo">↑</a>
   </div>
-  <div class="container footer-bottom"><span>Fonte TV · <?= date('Y') ?></span><span>Proposta visual · identidade, conteúdos, contatos e redes oficiais a confirmar</span><span>FEITO PARA CONECTAR</span></div>
+  <div class="container footer-bottom"><span>Rede Fonte · <?= date('Y') ?></span><span>Proposta visual · informações institucionais baseadas no site oficial</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Reduzir movimento</button></div>
 </footer>

@@ -1,28 +1,47 @@
 <?php
 declare(strict_types=1);
 
-// Gera uma apresentação independente de PHP, internet e servidor web.
+// Exporta as páginas da proposta para arquivos independentes de PHP e internet.
 if (PHP_SAPI !== 'cli' || empty($argv[1])) {
-    fwrite(STDERR, "Uso: php tools/export-preview.php /caminho/apresentacao.html\n");
+    fwrite(STDERR, "Uso: php tools/export-preview.php /caminho/fonte-tv-apresentacao.html\n");
     exit(1);
 }
-
 $root = dirname(__DIR__);
-ob_start();
-require $root . '/public/index.php';
-$html = ob_get_clean();
-$css = file_get_contents($root . '/public/assets/css/site.css');
-$js = file_get_contents($root . '/public/assets/js/site.js');
-$image = 'data:image/webp;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/studio-conceito.webp'));
-$icon = 'data:image/svg+xml;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/favicon.svg'));
-$css = str_replace('../images/studio-conceito.webp', $image, $css);
-$html = str_replace('href="assets/images/favicon.svg"', 'href="' . $icon . '"', $html);
-$html = str_replace('  <link rel="preload" as="image" href="assets/images/studio-conceito.webp">', '', $html);
-$html = str_replace('<link rel="stylesheet" href="assets/css/site.css">', '<style>' . $css . '</style>', $html);
-$html = str_replace('<script src="assets/js/site.js" defer></script>', '', $html);
-$html = str_replace('</body>', '<script>' . $js . '</script></body>', $html);
-if (file_put_contents($argv[1], $html) === false) {
-    fwrite(STDERR, "Não foi possível salvar a apresentação.\n");
+$destination = $argv[1];
+$outputDirectory = dirname($destination);
+if (!is_dir($outputDirectory)) {
+    fwrite(STDERR, "A pasta de destino não existe.\n");
     exit(1);
 }
-echo "Apresentação offline criada: " . $argv[1] . PHP_EOL;
+$image = 'data:image/webp;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/studio-conceito.webp'));
+$logo = 'data:image/png;base64,' . base64_encode(file_get_contents($root . '/public/assets/images/rede-fonte-logo.png'));
+$css = file_get_contents($root . '/public/assets/css/site.css');
+$experience = file_get_contents($root . '/public/assets/css/experience.css');
+$css = str_replace('../images/studio-conceito.webp', $image, $css);
+$experience = str_replace('../images/studio-conceito.webp', $image, $experience);
+$js = file_get_contents($root . '/public/assets/js/site.js');
+$exportPaths = ['inicio' => basename($destination), 'rede' => 'rede.html', 'tv' => 'tv.html', 'anuncie' => 'anuncie.html', 'contato' => 'contato.html'];
+foreach ($exportPaths as $pageKey => $filename) {
+    $_GET['pagina'] = $pageKey;
+    ob_start();
+    require $root . '/public/index.php';
+    $html = ob_get_clean();
+    $html = str_replace('assets/images/rede-fonte-logo.png', $logo, $html);
+    $html = str_replace('  <link rel="preload" as="image" href="assets/images/studio-conceito.webp">', '', $html);
+    $html = str_replace('<link rel="stylesheet" href="assets/css/site.css">', '<style>' . $css . '</style>', $html);
+    $html = str_replace('<link rel="stylesheet" href="assets/css/experience.css">', '<style>' . $experience . '</style>', $html);
+    $html = str_replace('<script src="assets/js/site.js" defer></script>', '', $html);
+    $html = str_replace('</body>', '<script>' . $js . '</script></body>', $html);
+    foreach ($exportPaths as $targetKey => $targetFile) {
+        if ($targetKey !== 'inicio') {
+            $html = str_replace('href="index.php?pagina=' . $targetKey, 'href="' . $targetFile, $html);
+        }
+    }
+    $html = str_replace('href="index.php', 'href="' . $exportPaths['inicio'], $html);
+    $outputPath = $outputDirectory . DIRECTORY_SEPARATOR . $filename;
+    if (file_put_contents($outputPath, $html) === false) {
+        fwrite(STDERR, "Não foi possível salvar " . $filename . ".\n");
+        exit(1);
+    }
+    echo 'Página offline criada: ' . $filename . PHP_EOL;
+}

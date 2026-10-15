@@ -7,3 +7,16 @@ function e(string $value): string
 }
 
 $content = require __DIR__ . '/content.php';
+
+function page_url(string $page = 'inicio', string $anchor = ''): string
+{
+    return 'index.php' . ($page === 'inicio' ? '' : '?pagina=' . rawurlencode($page)) . ($anchor !== '' ? '#' . rawurlencode($anchor) : '');
+}
+
+$pages = [
+    'inicio' => 'Fonte TV | A gente se encontra aqui',
+    'rede' => 'A Rede Fonte | Informação, inspiração e valores',
+    'tv' => 'Fonte TV | Informação, educação e fé',
+    'anuncie' => 'Anuncie | Conecte sua marca à Fonte TV',
+    'contato' => 'Contato | Converse com a Rede Fonte',
+];

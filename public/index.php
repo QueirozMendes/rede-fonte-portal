@@ -1,6 +1,16 @@
 <?php
 declare(strict_types=1);
-require dirname(__DIR__) . '/app/bootstrap.php';
+require_once dirname(__DIR__) . '/app/bootstrap.php';
+$requestedPage = $_GET['pagina'] ?? 'inicio';
+$page = is_string($requestedPage) ? $requestedPage : '';
+if (!isset($pages[$page])) {
+    http_response_code(404);
+    $page = '404';
+}
+if ($page !== 'inicio') {
+    require dirname(__DIR__) . '/templates/institutional.php';
+    return;
+}
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -10,14 +20,15 @@ require dirname(__DIR__) . '/app/bootstrap.php';
   <meta name="theme-color" content="#062b49">
   <meta name="description" content="Uma nova experiência Fonte TV. Transmissão, programação, notícias e programas reunidos em um só lugar. Proposta visual em apresentação.">
   <title>Fonte TV | A gente se encontra aqui</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/images/rede-fonte-logo.png">
   <link rel="preload" as="image" href="assets/images/studio-conceito.webp">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/experience.css">
   <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="edition"><div class="container"><span>FONTE TV <span class="edition-divider">/</span> UM NOVO OLHAR</span><span class="preview-label">PROPOSTA VISUAL · CONTEÚDO A CONFIRMAR</span></div></div>
+<div class="edition"><div class="container"><span>REDE FONTE <span class="edition-divider">/</span> INFORMAÇÃO, EDUCAÇÃO E FÉ</span><span class="preview-label">PROPOSTA EM APRESENTAÇÃO</span></div></div>
 <?php require dirname(__DIR__) . '/templates/header.php'; ?>
 <main id="conteudo">
   <section class="hero" aria-labelledby="hero-title">
@@ -37,6 +48,8 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 
   <div class="quick-strip"><nav class="container quick-grid" aria-label="Explore o portal"><a href="#ao-vivo"><span class="quick-number">01</span><span><strong>Na nossa tela</strong><small>Espaço da transmissão</small></span><span class="arrow" aria-hidden="true">↗</span></a><a href="#programacao"><span class="quick-number">02</span><span><strong>No seu tempo</strong><small>Explore a programação</small></span><span class="arrow" aria-hidden="true">↗</span></a><a href="#programas"><span class="quick-number">03</span><span><strong>Do seu jeito</strong><small>Conheça os programas</small></span><span class="arrow" aria-hidden="true">↗</span></a></nav></div>
 
+  <section class="brand-manifesto container section reveal" aria-labelledby="manifesto-title"><p class="eyebrow">A FORÇA DE UMA REDE. A PROXIMIDADE DE UM ENCONTRO.</p><h2 id="manifesto-title">Informar. Inspirar.<br><span>Fazer parte.</span></h2><div><p>Fundamentos cristãos, compromisso com a informação e espaço para novas conexões. Conheça a Rede Fonte e a essência que dá vida à nossa tela.</p><a class="text-link" href="<?= e(page_url('rede')) ?>">Conheça a Rede Fonte <span aria-hidden="true">↗</span></a></div></section>
+  <div class="beliefs-ribbon" aria-hidden="true"><div class="beliefs-track"><span>INFORMAÇÃO <i>✳</i> EDUCAÇÃO <i>✳</i> FÉ <i>✳</i> CONEXÃO <i>✳</i></span><span>INFORMAÇÃO <i>✳</i> EDUCAÇÃO <i>✳</i> FÉ <i>✳</i> CONEXÃO <i>✳</i></span></div></div>
   <section class="container section live-section" id="ao-vivo" aria-labelledby="live-title">
     <div class="section-heading"><div><p class="eyebrow">DÊ O PLAY NO SEU DIA</p><h2 id="live-title">A Fonte TV na sua tela<span class="accent-dot">.</span></h2></div><span class="status"><span aria-hidden="true">●</span> Aguardando sinal oficial</span></div>
     <div class="live-layout" id="live-layout">
@@ -84,15 +97,15 @@ require dirname(__DIR__) . '/app/bootstrap.php';
   </section>
 
   <section class="programs-section section" id="programas" aria-labelledby="programs-title"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow">CADA PROGRAMA, UM NOVO ENCONTRO</p><h2 id="programs-title">Feitos para a sua tela<span class="accent-dot">.</span></h2></div><span class="section-aside">Catálogo de programas em preparação</span></div>
+    <div class="section-heading"><div><p class="eyebrow">CADA PROGRAMA, UM NOVO ENCONTRO</p><h2 id="programs-title">Feitos para a sua tela<span class="accent-dot">.</span></h2></div><span class="section-aside">Programas da página oficial da Fonte TV</span></div>
     <div class="program-grid">
-      <?php foreach ($content['programs'] as $number): ?>
-      <article class="program-card"><div class="program-art art-<?= e($number) ?>" aria-hidden="true"><div class="program-art-top"><span>FONTE TV</span><span><?= e($number) ?></span></div><div class="program-graphic"></div><strong><?= $number === '01' ? 'Novos<br>olhares.' : ($number === '02' ? 'Boas<br>conexões.' : 'Grandes<br>encontros.') ?></strong><small>ARTE CONCEITUAL · NÃO É NOME DE PROGRAMA</small></div><div class="program-copy"><span class="eyebrow">ESPAÇO DE PROGRAMA <?= e($number) ?></span><h3>Programa a confirmar</h3><p>Nome, apresentação e sinopse aguardam aprovação oficial.</p><span class="program-pending"><span aria-hidden="true">○</span> Em preparação</span></div></article>
+      <?php foreach ($content['programs'] as $program): $number = $program['number']; ?>
+      <article class="program-card"><div class="program-art art-<?= e($number) ?>" aria-hidden="true"><div class="program-art-top"><span>FONTE TV</span><span><?= e($number) ?></span></div><div class="program-graphic"></div><strong><?= $number === '01' ? 'Novos<br>olhares.' : ($number === '02' ? 'Boas<br>conexões.' : 'Grandes<br>encontros.') ?></strong><small>ARTE CONCEITUAL · NÃO É NOME DE PROGRAMA</small></div><div class="program-copy"><span class="eyebrow">ESPAÇO DE PROGRAMA <?= e($number) ?></span><h3><?= e($program['title']) ?></h3><p>Programa listado pela emissora. Sinopse e horários aguardam confirmação.</p><a class="program-pending" href="<?= e(page_url('tv', 'programas')) ?>">Conhecer o catálogo <span aria-hidden="true">↗</span></a></div></article>
       <?php endforeach; ?>
     </div>
   </div></section>
 
-  <section class="closing"><div class="container closing-layout"><div><p class="eyebrow">DE TELA EM TELA. DE PESSOA EM PESSOA.</p><h2>A conexão é o<br>nosso ponto de <em>partida.</em></h2><p>Fonte TV. A gente se encontra aqui.</p><a class="button light" href="#ao-vivo">Ir para a transmissão <span aria-hidden="true">↗</span></a></div><div class="closing-art" aria-hidden="true"><span>TV</span><i></i><i></i></div></div></section>
+  <section class="closing"><div class="container closing-layout"><div><p class="eyebrow">DE TELA EM TELA. DE PESSOA EM PESSOA.</p><h2>A conexão é o<br>nosso ponto de <em>partida.</em></h2><p>Fonte TV. Informação, educação e fé.</p><a class="button light" href="#ao-vivo">Ir para a transmissão <span aria-hidden="true">↗</span></a></div><div class="closing-art" aria-hidden="true"><span>TV</span><i></i><i></i></div></div></section>
 </main>
 <?php require dirname(__DIR__) . '/templates/footer.php'; ?>
 </body>
