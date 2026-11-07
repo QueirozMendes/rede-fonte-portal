@@ -17,7 +17,7 @@ A raiz web da hospedagem deve ser exclusivamente `public/`, mantendo o PHP inter
 - Home: boas-vindas, player da TV no topo, cards Agora/A seguir, carrossel único de programas, Rede Fonte News, CTA comercial e missão/visão/valores no final.
 - Menu direto: Início, A Rede Fonte, Fonte TV, Rede Fonte News, Anuncie e Contato. Botão da rádio permanece no cabeçalho fixo.
 - Rádio oficial sem autoplay. Abrir a TV pausa a rádio; iniciar a rádio pausa a TV. Um único elemento de vídeo é movido entre home e diálogo, sem duplicar streams.
-- TV: URL ainda pendente. Quando houver uma URL HTTPS oficial em `TV_STREAM_URL`, há reprodução nativa ou HLS.js, prévia muda quando permitida e controles de áudio no diálogo. Redução de movimento/economia de dados evita autoplay da prévia. O funcionamento do sinal depende de formato, disponibilidade, CORS e validação do provedor.
+- TV: sinal fornecido pelo usuário em 07/11/2026 configurado como padrão, substituível por `TV_STREAM_URL`. Reprodução nativa ou HLS.js, prévia muda quando permitida e controles de áudio no diálogo. Redução de movimento/economia de dados evita autoplay da prévia. O funcionamento do sinal depende de formato, disponibilidade, CORS e validação do provedor.
 - Carrossel de 25 títulos do catálogo oficial, com detalhes por diálogo e Escape. Sem grade confirmada, os sete dias representam a seleção da interface; não filtram uma programação inventada.
 - Duas publicações reais do Rede Fonte News, com links para o portal. Endpoint `api/news.php` consulta a API pública e usa cache de cinco minutos em `var/cache/`. Em indisponibilidade, preserva o último resultado e sua data real. O navegador consulta ao carregar e periodicamente enquanto a página está visível.
 - Contato: abre um rascunho no aplicativo de e-mail do visitante; não envia nem armazena mensagens. Não há SMTP nesta entrega.
@@ -58,7 +58,6 @@ Validar também PHP com `php -l`. O workflow executa essas verificações e a ex
 
 ## Pendências oficiais
 
-- URL válida da TV. O endereço publicado no site antigo retornou 404 na consulta de 03/11.
 - Grade com horários e fuso, capas, sinopses e apresentadores.
 - WhatsApp comercial aprovado para a Rede Fonte: definir `COMMERCIAL_WHATSAPP` com DDI e DDD. Sem ele, o CTA mantém a página de anúncio com telefone e e-mail oficiais. O WhatsApp da rádio não é presumido como comercial da TV.
 - Texto histórico e fotos oficiais mencionados na reunião. A imagem conceitual anterior só permanece na página institucional da TV e está identificada.

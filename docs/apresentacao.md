@@ -6,7 +6,7 @@ Extraia todo o ZIP. Abra `fonte-tv-apresentacao.html` no navegador e mantenha `r
 
 1. **Abertura:** boas-vindas e espaço da TV já no topo, conforme a reunião. “Explorar programação” leva direto ao catálogo.
 2. **Fonte FM:** o botão no cabeçalho inicia e pausa o áudio oficial sem abrir outra página. Exige internet.
-3. **Ampliar TV:** abre o mesmo player em um diálogo, pausando a rádio. O sinal da TV ainda depende de um endereço válido; nesta proposta, o estado indisponível é explícito.
+3. **Ampliar TV:** abre o mesmo player em um diálogo, pausando a rádio. O sinal fornecido pelo usuário está configurado; exige internet e disponibilidade do provedor.
 4. **Agora e A seguir:** os cards estão prontos para receber os dados da grade. Não foram atribuídos programas ou horários sem confirmação.
 5. **Programação:** selecione os dias, navegue pelas capas tipográficas e clique em um programa para abrir os detalhes. Os títulos são oficiais; capas, sinopses, apresentação e horários ainda precisam ser fornecidos.
 6. **Rede Fonte News:** duas publicações reais com a data da consulta e links para os textos completos. No PHP, existe atualização por API; neste HTML, a amostra é fixa e não finge atualização offline.

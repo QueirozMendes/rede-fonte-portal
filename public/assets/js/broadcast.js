@@ -71,7 +71,7 @@ function showTvUnavailable(message) {
   if (tvVideo) { tvVideo.pause(); tvVideo.hidden = true; }
 }
 function tryTvPreview() {
-  if (!tvVideo || !tvStage || !tvStage.dataset.source || (radioAudio && !radioAudio.paused)) return;
+  if (!tvVideo || !tvStage || !tvStage.dataset.source || tvDialog?.open || (radioAudio && !radioAudio.paused)) return;
   tvVideo.muted = true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
   tvVideo.play().catch(() => {
@@ -106,6 +106,7 @@ if (tvVideo && tvStage) {
       if (!tvVideo.muted && radioAudio) { radioRequest++; radioPending = false; radioAudio.pause(); updateRadio(); }
     });
     tvVideo.addEventListener('volumechange', () => {
+      tvStage.querySelector('[data-tv-caption]').textContent = tvVideo.muted ? 'Prévia sem áudio' : 'Transmissão ao vivo';
       if (!tvVideo.muted && radioAudio && !tvVideo.paused) { radioRequest++; radioPending = false; radioAudio.pause(); updateRadio(); }
     });
   }

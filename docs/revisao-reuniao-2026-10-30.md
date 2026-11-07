@@ -4,7 +4,7 @@ Pedidos identificados pela transcrição completa da gravação e conferência d
 
 | Trecho | Pedido | Resultado |
 | --- | --- | --- |
-| 03:24–09:28 | Boas-vindas e frase institucional; TV na abertura, ampliável, com prévia sem áudio | Layout e diálogo implementados. A URL HLS publicada no site antigo retornou HTTP 404; não foi configurada uma URL presumida. `TV_STREAM_URL` aceita o endereço oficial quando for fornecido. |
+| 03:24–09:28 | Boas-vindas e frase institucional; TV na abertura, ampliável, com prévia sem áudio | Sinal enviado pelo usuário em 07/11 configurado e reproduzido no navegador, inclusive no diálogo ampliado. `TV_STREAM_URL` permite substituir o endereço. |
 | 08:24–11:12 | Tirar rótulos de demonstração e conteúdos institucionais do começo | Removidos a faixa superior da home, o complemento “TV & institucional”, “nova experiência digital”, atalhos e blocos repetidos. |
 | 13:12–17:36 | Botão fixo da Fonte FM e prevenção de conflito de áudio | Inclusão confirmada pelo usuário em 03/11. Áudio identificado em fontefm.com, integrado sem autoplay; abrir TV pausa rádio. Um único elemento de vídeo é movido entre home e diálogo. |
 | 18:00–20:08 | Cards Agora e A seguir | Cards montados, sem atribuir programas ao horário atual sem a grade oficial. |
@@ -18,7 +18,7 @@ Pedidos identificados pela transcrição completa da gravação e conferência d
 
 - Rádio: `https://fontefm.com/` publica o áudio `https://centova2.svdns.com.br:20082/stream`; resposta `200 audio/aac`, reprodução confirmada no navegador.
 - Notícias: `https://redefontenews.com.br/wp-json/wp/v2/posts?per_page=2&_embed=1`; atualização real confirmada em 07/11/2026. Apenas títulos, imagens e links; sem cópia integral dos artigos.
-- TV: o chunklist publicado em `https://redefonte.com.br/site/` e o manifesto do mesmo stream retornaram 404 em 03/11/2026. O estado indisponível é explícito; o funcionamento com o sinal oficial ainda depende de URL válida e teste no provedor.
+- TV: o endereço consultado em 03/11 retornou 404 naquela data. Em 07/11/2026, o usuário forneceu `https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8`: HTTP 200, CORS permitido e reprodução confirmada no navegador em 1280 × 720. Player ampliado com som, rádio pausada e apenas um elemento de vídeo. A disponibilidade futura depende do provedor; substituir `TV_STREAM_URL` se o endereço mudar.
 - HLS.js 1.7.4: biblioteca obtida do registro npm oficial, arquivo e licença em `public/assets/js/vendor/`. Só é carregada quando há URL HTTPS de TV configurada. Não é código do site anterior.
 - Grade: os sete dias mudam a seleção da interface, mas não filtram uma grade inexistente. A página informa que o catálogo não representa uma grade aprovada.
 - Contato: continua preparando rascunho no aplicativo do visitante. Nenhuma mensagem foi enviada e nenhuma integração SMTP foi presumida.
