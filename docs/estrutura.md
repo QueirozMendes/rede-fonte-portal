@@ -58,3 +58,17 @@ O exportador incorpora os arquivos somente nos HTMLs de apresentação. Essa exc
 Se a hospedagem fixar a raiz em `public_html`, mapear apenas o conteúdo de `public/` para essa pasta e manter `php/` no diretório imediatamente acima, como irmão de `public_html`. Essa disposição preserva o caminho utilizado pela entrada. Confirmar a configuração do provedor antes do envio.
 
 A organização permite servir e manter os assets separadamente. Não foram aplicadas regras de cache permanente, pois os nomes atuais dos assets ainda não incluem versão ou hash. Compressão e políticas de cache devem ser configuradas de acordo com a hospedagem e a estratégia de atualização. Nenhuma implantação foi realizada nesta entrega.
+
+## Integrações da revisão de novembro
+
+- `php/config/media.php`: endereços de mídia e configuração do WhatsApp.
+- `php/services/news.php`: leitura e normalização das duas publicações, com cache.
+- `php/data/news-snapshot.json`: última amostra real incorporada à apresentação.
+- `php/partials/player.php` e `dialogs.php`: player único e diálogos reutilizáveis.
+- `public/api/news.php`: endpoint público de leitura das notícias.
+- `public/assets/css/broadcast.css` e `js/broadcast.js`: visual e comportamento da nova home.
+- `public/assets/js/vendor/`: biblioteca HLS e respectiva licença, carregada somente com TV configurada.
+- `public/assets/images/news/`: fotos oficiais otimizadas do snapshot.
+- `var/cache/`: cache de execução fora da raiz web, ignorado pelo Git.
+
+O áudio da rádio e o feed foram adicionados após autorização para seguir a reunião. A grade de TV continua pendente; não há horários ou programa no ar deduzidos do catálogo.

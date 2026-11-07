@@ -6,7 +6,7 @@ Consulta em 15 de outubro de 2026. Os textos foram reescritos para a nova interf
 | --- | --- | --- |
 | https://redefonte.com.br/site/?page_id=941 | Apresentação da Rede Fonte, missão, visão, valores e descrição de cobertura informada pela emissora | A Rede Fonte |
 | https://redefonte.com.br/site/?page_id=1936 | Descrição da TV, sede, vínculo institucional, áreas de conteúdo e nomes de programas | Fonte TV e três cards da home |
-| https://redefonte.com.br/site/?page_id=1891 | Identificada como página da Fonte FM | Não incorporada: o escopo segue exclusivamente TV |
+| https://redefonte.com.br/site/?page_id=1891 | Identificada como página da Fonte FM | A página antiga não foi incorporada. Rádio autorizada depois pelo usuário, usando fontefm.com, conforme a revisão da reunião. |
 | https://redefonte.com.br/site/?page_id=1991 | Possibilidade de anúncios/parcerias; telefone (62) 3254-1024 e comercial@sistemafonte.com.br | Anuncie |
 | https://redefonte.com.br/site/?page_id=1972 | Telefone (62) 3254-1051, contato@redefonte.com e endereço em Goiânia | Contato e rodapé |
 
@@ -19,3 +19,7 @@ A lista de programas reproduz os títulos publicados na página da TV, sem presu
 ## Contato
 
 O formulário apenas monta um rascunho para o aplicativo de e-mail do visitante. Não envia mensagens nem salva os campos. Links de telefone e e-mail utilizam os contatos publicados. A busca de endereço abre o Google Maps com o endereço textual; não adiciona coordenadas presumidas. Nenhuma mensagem foi enviada durante os testes.
+
+## Revisão de novembro
+
+A partir da confirmação do usuário em 03/11/2026, há botão de áudio da Fonte FM. A fonte é `https://fontefm.com/`. Logo e notícias do portal são obtidas de `https://redefontenews.com.br/`, por API pública. Consultas e limitações constam em `revisao-reuniao-2026-10-30.md`. Não foram usadas informações da rádio como se fossem programação ou contatos comerciais da TV.

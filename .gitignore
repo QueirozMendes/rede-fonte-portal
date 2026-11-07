@@ -16,3 +16,6 @@
 # Arquivos do sistema
 .DS_Store
 Thumbs.db
+
+# Cache de integrações
+/var/cache/*

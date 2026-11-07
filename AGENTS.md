@@ -12,4 +12,4 @@ Preferência do cliente: manter todas as alterações organizadas por responsabi
 - Referenciar PHP pelo caminho de `__DIR__`; nunca montar includes a partir de entrada do visitante.
 - Ao mover arquivos, atualizar includes, URLs de imagens, referências em CSS, exportador, testes, CI e documentação.
 - Antes de concluir mudanças estruturais, executar a verificação de sintaxe PHP, `php tests/smoke.php`, a validação JavaScript e a exportação offline. Verificar que os assets locais e as cinco páginas continuam acessíveis.
-- O servidor deve usar `public/` como raiz web. Preservar a logo enviada, o foco exclusivo na Fonte TV e os placeholders de informações ainda não confirmadas.
+- O servidor deve usar `public/` como raiz web. Preservar a logo enviada, o foco na Fonte TV, o botão da Fonte FM autorizado em 03/11/2026 e os placeholders de informações ainda não confirmadas.

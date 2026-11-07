@@ -26,7 +26,7 @@ if (menu && navigation) {
       menu.focus();
     }
   });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 }
 
 // Os dias mudam somente o estado da interface; a grade oficial está pendente.
@@ -54,62 +54,6 @@ days.forEach((button, index) => {
     selectDay(days[next]);
   });
 });
-
-// Ampliação do espaço do player, sem simular reprodução ou sinal ao vivo.
-const theater = document.querySelector('.theater-button');
-const liveLayout = document.querySelector('#live-layout');
-if (theater && liveLayout) {
-  theater.hidden = false;
-  const setTheater = (expanded) => {
-    theater.setAttribute('aria-expanded', String(expanded));
-    liveLayout.classList.toggle('is-theater', expanded);
-    theater.querySelector('[data-theater-label]').textContent = expanded ? 'Reduzir player' : 'Ampliar player';
-  };
-  theater.addEventListener('click', () => setTheater(theater.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && theater.getAttribute('aria-expanded') === 'true') {
-      setTheater(false);
-      theater.focus();
-    }
-  });
-}
-
-// Realça a área em leitura sem ocultar conteúdo ou exigir animações.
-if ('IntersectionObserver' in window && navigation && !document.body.classList.contains('institutional-page')) {
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting);
-    if (!visible.length) return;
-    const id = visible[visible.length - 1].target.id;
-    navigation.querySelectorAll('a').forEach((link) => {
-      if (link.getAttribute('href').endsWith('#' + id)) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }, { rootMargin: '-18% 0px -60% 0px', threshold: 0 });
-  document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
-}
-
-// Menu institucional expansível, operável por teclado e sem hover obrigatório.
-const megaToggle = document.querySelector('.mega-toggle');
-const megaPanel = document.querySelector('#institutional-menu');
-if (megaToggle && megaPanel) {
-  megaToggle.hidden = false;
-  const setMega = (expanded) => {
-    megaToggle.setAttribute('aria-expanded', String(expanded));
-    megaPanel.hidden = !expanded;
-  };
-  megaToggle.addEventListener('click', () => setMega(megaToggle.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('click', (event) => {
-    if (!event.target.closest('.nav-group')) setMega(false);
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && megaToggle.getAttribute('aria-expanded') === 'true') {
-      setMega(false);
-      if (menu) { menu.setAttribute('aria-expanded', 'true'); navigation.classList.add('is-open'); }
-      megaToggle.focus();
-    }
-  });
-  if (menu) menu.addEventListener('click', () => setMega(false));
-}
 
 // Movimento progressivo; a preferência do sistema e o controle manual têm prioridade.
 const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');

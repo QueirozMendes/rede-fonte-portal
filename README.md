@@ -1,78 +1,68 @@
 # Rede Fonte · Portal Fonte TV
 
-Site original em PHP, HTML, CSS e JavaScript. Home editorial e páginas institucionais com a logo fornecida pelo cliente. Sem frameworks, sem código do site anterior e sem publicação em produção. O escopo permanece exclusivamente Fonte TV.
+Site em PHP, HTML, CSS e JavaScript, com identidade oficial fornecida pelo cliente. A revisão da reunião de 30/10/2026 coloca a transmissão no início e simplifica a home. A inclusão do áudio da Fonte FM foi autorizada pelo usuário em 03/11. Não houve implantação em produção e não foi reutilizado código do site antigo.
 
 ## Executar
 
-Requer PHP 8.1+:
+Requer PHP 8.1+. Para atualização de notícias, habilitar OpenSSL/HTTPS e certificados confiáveis no PHP. Não desabilitar a verificação TLS.
 
 ```sh
 php -S 127.0.0.1:8080 -t public
 ```
 
-Abra http://127.0.0.1:8080. O servidor embutido é apenas para desenvolvimento. Na hospedagem, o document root deve apontar exclusivamente para `public/`, mantendo configuração, ferramentas e testes fora do acesso web.
-
-## Páginas
-
-| Página | Endereço |
-| --- | --- |
-| Início | `index.php` |
-| A Rede Fonte | `index.php?pagina=rede` |
-| Fonte TV e catálogo | `index.php?pagina=tv` |
-| Anuncie | `index.php?pagina=anuncie` |
-| Contato | `index.php?pagina=contato` |
-
-A seleção de página usa uma lista fechada e responde 404 para rotas desconhecidas. A logo é o PNG original enviado pelo cliente. Textos institucionais, contatos e nomes do catálogo vêm das páginas oficiais indicadas, com origem documentada em `docs/fontes-oficiais.md`. A lista de títulos não confirma a grade atual.
+A raiz web da hospedagem deve ser exclusivamente `public/`, mantendo o PHP interno, configurações e cache fora do acesso web. O servidor embutido é somente para desenvolvimento.
 
 ## Experiência
 
-- Cabeçalho fixo com menu institucional expansível, teclado e Escape; navegação útil sem JavaScript.
-- Imagem conceitual otimizada em WebP, revelações durante leitura, órbitas e realces interativos.
-- Transições entre páginas em navegadores compatíveis com View Transitions; navegação normal nos demais.
-- Preferência `prefers-reduced-motion` respeitada e controle adicional no rodapé. Somente essa preferência visual pode ser salva localmente.
-- Player placeholder sem URL ou reprodução fictícia; modo ampliado e Escape.
-- Grade demonstrativa com sete dias, sem horários inventados; seleção por teclado.
-- Catálogo pesquisável com normalização de acentos e estado sem resultados.
-- Links reais de telefone e e-mail. O formulário de contato valida campos e abre um rascunho no aplicativo de e-mail; não envia nem armazena mensagens. Não há backend de formulário ou integração SMTP nesta versão.
+- Home: boas-vindas, player da TV no topo, cards Agora/A seguir, carrossel único de programas, Rede Fonte News, CTA comercial e missão/visão/valores no final.
+- Menu direto: Início, A Rede Fonte, Fonte TV, Rede Fonte News, Anuncie e Contato. Botão da rádio permanece no cabeçalho fixo.
+- Rádio oficial sem autoplay. Abrir a TV pausa a rádio; iniciar a rádio pausa a TV. Um único elemento de vídeo é movido entre home e diálogo, sem duplicar streams.
+- TV: URL ainda pendente. Quando houver uma URL HTTPS oficial em `TV_STREAM_URL`, há reprodução nativa ou HLS.js, prévia muda quando permitida e controles de áudio no diálogo. Redução de movimento/economia de dados evita autoplay da prévia. O funcionamento do sinal depende de formato, disponibilidade, CORS e validação do provedor.
+- Carrossel de 25 títulos do catálogo oficial, com detalhes por diálogo e Escape. Sem grade confirmada, os sete dias representam a seleção da interface; não filtram uma programação inventada.
+- Duas publicações reais do Rede Fonte News, com links para o portal. Endpoint `api/news.php` consulta a API pública e usa cache de cinco minutos em `var/cache/`. Em indisponibilidade, preserva o último resultado e sua data real. O navegador consulta ao carregar e periodicamente enquanto a página está visível.
+- Contato: abre um rascunho no aplicativo de e-mail do visitante; não envia nem armazena mensagens. Não há SMTP nesta entrega.
 
-## Estrutura
+## Páginas
 
-- `public/`: entrada web mínima; é a raiz pública do servidor.
-- `public/assets/images/brand/` e `hero/`: marca e imagem da abertura.
-- `public/assets/css/`: arquivos de estilo separados.
-- `public/assets/js/`: JavaScript do navegador.
-- `php/`: todo o PHP interno, separado em `config/`, `data/`, `pages/` e `partials/`.
-- `php/config/database.php`: fábrica PDO para uma futura camada de dados; a home não chama o banco.
-- `database/schema.sql`: MySQL 8+ para programas, horários e notícias, sem seeds fictícias.
-- `tools/export-preview.php`: apresentação HTML offline com páginas ligadas entre si.
-- `tests/smoke.php`: renderização, URLs internas, assets, catálogo e rota 404.
-- `docs/`: roteiro, origem das informações e arte conceitual.
+`index.php`, `index.php?pagina=rede`, `index.php?pagina=tv`, `index.php?pagina=anuncie`, `index.php?pagina=contato`. O roteamento é uma lista fechada e responde 404 para caminhos desconhecidos.
 
-## Apresentação offline
+## Organização
+
+A árvore e as instruções de hospedagem estão em `docs/estrutura.md`; o padrão permanente está em `AGENTS.md`.
+
+- `public/`: entrada web, API pública e `assets/images/`, `assets/css/`, `assets/js/`.
+- `php/`: bootstrap/rotas, `config/`, `data/`, `pages/`, `partials/`, `services/`.
+- `database/`: SQL para MySQL futuro; a página não depende de banco.
+- `var/cache/`: cache de execução ignorado pelo Git, fora da raiz web. Permitir escrita para persistência das notícias.
+- `docs/`, `tools/`, `tests/`: documentação, exportação e verificações.
+
+HLS.js 1.7.4 foi obtido do registro npm oficial. A biblioteca e a licença estão em `public/assets/js/vendor/`; sua carga só ocorre com TV configurada. Não há frameworks ou ferramentas de build obrigatórias.
+
+## Apresentação
 
 ```sh
 php tools/export-preview.php /pasta/fonte-tv-apresentacao.html
 ```
 
-O comando grava cinco HTMLs na pasta existente: a home com o nome informado, `rede.html`, `tv.html`, `anuncie.html` e `contato.html`. Cada página incorpora seus estilos, JavaScript, logo e imagem; mantenha os cinco arquivos juntos para navegar entre eles sem internet. Telefones, e-mail, mapa e links de fontes oficiais abrem serviços externos conforme a escolha do visitante. Reexporte após mudanças.
+O comando gera cinco HTMLs com assets locais incorporados. Mantenha os arquivos juntos. A navegação e o visual funcionam offline; rádio, TV, links de notícias e contato exigem internet ou aplicativo adequado. A apresentação usa um snapshot real com data explícita e não consulta a API PHP. Reexportar após alterações.
 
-## Verificação
+## Verificar
 
 ```sh
 php tests/smoke.php
 node --check public/assets/js/site.js
+node --check public/assets/js/broadcast.js
 ```
 
-Valide também os PHPs com `php -l`. O workflow executa essas verificações e a exportação. Revisão manual: desktop e celular, menu principal e submenu com Escape, busca com e sem resultados, navegação entre páginas, player ampliado e preferência de movimento. O formulário não deve ser enviado durante QA.
+Validar também PHP com `php -l`. O workflow executa essas verificações e a exportação. Revisão manual: menu móvel, dias por teclado, carrossel, programas com Escape, player único, pausa da rádio ao abrir TV, pesquisa do catálogo e navegação entre páginas. Não enviar formulários durante QA.
 
-## Dados ainda pendentes
+## Pendências oficiais
 
-Player oficial, horários e sinopses atualizados, fotos autorizadas de programas e notícias aprovadas. A imagem do estúdio é conceitual, gerada por IA, e está identificada. Cores, composição e artes são proposta visual, sujeita à validação da emissora. Não se presume audiência, preços, patrocínios ou cobertura atual além da descrição atribuída à fonte oficial.
+- URL válida da TV. O endereço publicado no site antigo retornou 404 na consulta de 03/11.
+- Grade com horários e fuso, capas, sinopses e apresentadores.
+- WhatsApp comercial aprovado para a Rede Fonte: definir `COMMERCIAL_WHATSAPP` com DDI e DDD. Sem ele, o CTA mantém a página de anúncio com telefone e e-mail oficiais. O WhatsApp da rádio não é presumido como comercial da TV.
+- Texto histórico e fotos oficiais mencionados na reunião. A imagem conceitual anterior só permanece na página institucional da TV e está identificada.
 
-## MySQL futuro
+## Banco futuro
 
-Criar uma base, aplicar `database/schema.sql` e definir no ambiente as variáveis de `.env.example` (não há carregamento automático de `.env`). Usar a fábrica retornada por `php/config/database.php` com consultas preparadas na camada de acesso a dados futura. Não salvar credenciais no repositório. Datas editoriais devem ser armazenadas em UTC; a grade mantém fuso explícito. A futura camada de programação deve tratar horários que atravessam a meia-noite. Não há administração ou autenticação nesta entrega.
-
-## Padrão permanente de organização
-
-A árvore completa e as orientações para hospedagem estão em `docs/estrutura.md`. O arquivo `AGENTS.md` registra a preferência do cliente para manter essa separação em todas as próximas alterações. O código do servidor fica fora de `public/`; imagens, CSS e JavaScript ficam em pastas próprias. A apresentação offline continua sendo um artefato exportado, sem alterar essa organização.
+Aplicar `database/schema.sql` quando necessário e definir as variáveis de ambiente de `.env.example`. Não há carregador automático de `.env`. A fábrica PDO está em `php/config/database.php`; usar consultas preparadas na futura camada de dados. Não salvar credenciais no repositório. Ainda não há administração/autenticação.

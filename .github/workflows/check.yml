@@ -12,6 +12,8 @@ jobs:
       - name: Verificar página e placeholders
         run: php tests/smoke.php
       - name: Verificar JavaScript
-        run: node --check public/assets/js/site.js
+        run: |
+          node --check public/assets/js/site.js
+          node --check public/assets/js/broadcast.js
       - name: Verificar exportação offline
         run: php tools/export-preview.php /tmp/fonte-tv-apresentacao.html

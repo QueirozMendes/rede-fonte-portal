@@ -1,28 +1,16 @@
-# Apresentação ao cliente — Rede Fonte / Fonte TV
+# Apresentação da revisão — Rede Fonte
 
-## Abrir a proposta
+Extraia todo o ZIP. Abra `fonte-tv-apresentacao.html` no navegador e mantenha `rede.html`, `tv.html`, `anuncie.html` e `contato.html` na mesma pasta.
 
-Extraia todo o ZIP para uma pasta. Abra `fonte-tv-apresentacao.html` no navegador. Mantenha `rede.html`, `tv.html`, `anuncie.html` e `contato.html` na mesma pasta. A navegação funciona offline, sem PHP ou servidor. Use F11 para apresentar em tela cheia, se desejar.
+## Roteiro
 
-## Roteiro de cinco minutos
+1. **Abertura:** boas-vindas e espaço da TV já no topo, conforme a reunião. “Explorar programação” leva direto ao catálogo.
+2. **Fonte FM:** o botão no cabeçalho inicia e pausa o áudio oficial sem abrir outra página. Exige internet.
+3. **Ampliar TV:** abre o mesmo player em um diálogo, pausando a rádio. O sinal da TV ainda depende de um endereço válido; nesta proposta, o estado indisponível é explícito.
+4. **Agora e A seguir:** os cards estão prontos para receber os dados da grade. Não foram atribuídos programas ou horários sem confirmação.
+5. **Programação:** selecione os dias, navegue pelas capas tipográficas e clique em um programa para abrir os detalhes. Os títulos são oficiais; capas, sinopses, apresentação e horários ainda precisam ser fornecidos.
+6. **Rede Fonte News:** duas publicações reais com a data da consulta e links para os textos completos. No PHP, existe atualização por API; neste HTML, a amostra é fixa e não finge atualização offline.
+7. **Anuncie e institucional:** CTA comercial seguido por missão, visão e valores, perto do rodapé. O número de WhatsApp da TV e o conteúdo histórico continuam pendentes.
+8. **Páginas internas:** A Rede Fonte, Fonte TV, Anuncie e Contato permanecem acessíveis pelo menu simplificado.
 
-1. **Início:** mostre a logo oficial, o visual editorial e a abertura da Fonte TV. O sinal ainda não está integrado.
-2. **Menu A Rede Fonte:** abra a seta do menu expansível e visite Quem somos. Apresente missão, visão e valores com a nova linguagem visual.
-3. **Fonte TV:** mostre a descrição institucional e pesquise um programa. Os nomes vêm da página oficial; não há horários presumidos.
-4. **Anuncie:** apresente o caminho comercial, com telefone e e-mail oficiais, sem audiência ou preços inventados.
-5. **Contato:** mostre os canais e o formulário. Ele prepara um rascunho no aplicativo de e-mail, sem enviar nada automaticamente.
-6. **Celular:** reduza a janela para mostrar o menu responsivo. Teste a busca e o player ampliado na home.
-
-## Animações
-
-A proposta inclui movimento suave na abertura, revelações de conteúdo, órbitas decorativas, realces nos cards e transições entre páginas nos navegadores compatíveis. Se o sistema estiver configurado para reduzir movimento, o site respeita essa preferência. O rodapé permite reduzir as animações manualmente.
-
-## O que precisa ser confirmado
-
-- Validar cores, artes, textos e aplicação da identidade; o PNG enviado é a marca oficial usada, preservada sem redesenho.
-- Fornecer player oficial e autorização de incorporação.
-- Confirmar grade, horários, sinopses, fotos autorizadas e publicações de notícias.
-- Validar os contatos e as informações institucionais recuperados das páginas indicadas.
-- Definir o envio por servidor do formulário em etapa futura, se desejado. A versão atual usa rascunho no aplicativo do visitante.
-
-É uma proposta em desenvolvimento apenas para a TV. Não inclui Fonte FM. A imagem da câmera/estúdio é conceitual, não representa instalações oficiais. As artes conceituais dos cards não são nomes de programas. Não houve publicação em produção.
+A apresentação visual funciona sem servidor. Áudio, transmissão, notícias completas, telefone, mapa e e-mail dependem de internet ou dos aplicativos correspondentes. O formulário apenas prepara um rascunho de e-mail. Nada foi publicado em produção.
