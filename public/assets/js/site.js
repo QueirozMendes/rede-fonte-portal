@@ -29,7 +29,7 @@ if (menu && navigation) {
   window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 }
 
-// Os dias mudam somente o estado da interface; a grade oficial está pendente.
+// A seleção é compartilhada com a grade aprovada; sem dados, mantém o catálogo.
 const days = Array.from(document.querySelectorAll('[data-day]'));
 const selectedDay = document.querySelector('#schedule-day');
 function selectDay(button) {
@@ -39,6 +39,7 @@ function selectDay(button) {
     day.setAttribute('aria-pressed', String(selected));
   });
   if (selectedDay) selectedDay.textContent = button.dataset.day;
+  document.dispatchEvent(new CustomEvent('fonte:day', { detail: days.indexOf(button) + 1 }));
 }
 days.forEach((button, index) => {
   button.addEventListener('click', () => selectDay(button));

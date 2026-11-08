@@ -148,6 +148,9 @@ if (programCarousel) {
     });
   });
 }
+const scheduleSection = document.querySelector('[data-schedule]');
+let approvedSchedule = [];
+try { approvedSchedule = JSON.parse(scheduleSection?.dataset.schedule || document.querySelector('[data-program-schedule]')?.dataset.programSchedule || '[]'); } catch (_) { /* Sem grade confirmada. */ }
 const programDialog = document.querySelector('#program-dialog');
 if (programDialog && typeof programDialog.showModal === 'function') {
   let programOpener = null;
@@ -155,8 +158,23 @@ if (programDialog && typeof programDialog.showModal === 'function') {
     event.preventDefault();
     programOpener = button;
     programDialog.querySelector('#program-dialog-title').textContent = button.dataset.programOpen;
+    const metadata = programDialog.querySelector(`[data-detail-index="${Number(button.dataset.programIndex)}"]`);
+    const image = programDialog.querySelector('[data-program-detail-image]');
+    const source = metadata?.querySelector('img');
+    image.hidden = !source;
+    if (source) { image.src = source.src; image.alt = 'Capa de ' + button.dataset.programOpen; } else image.removeAttribute('src');
+    programDialog.querySelector('.program-symbol').hidden = Boolean(source);
+    programDialog.querySelector('[data-program-synopsis]').textContent = metadata?.dataset.synopsis || 'Sinopse oficial em atualização.';
+    programDialog.querySelector('[data-program-presenter]').textContent = metadata?.dataset.presenter || 'Informação em atualização.';
+    const slots = approvedSchedule.filter((entry) => entry.program === button.dataset.programOpen && entry.end * 1000 > Date.now());
+    programDialog.querySelector('[data-program-times]').textContent = slots.length ? slots.map((entry) => new Date(entry.start * 1000).toLocaleDateString('pt-BR', { weekday: 'long', timeZone: 'America/Sao_Paulo' }) + ' · ' + entry.label).join(' / ') + ' (Brasília)' : 'Horários em atualização.';
     programDialog.showModal();
   }));
+  programDialog.querySelector('[data-program-watch]').addEventListener('click', (event) => {
+    const opener = document.querySelector('[data-open-tv]');
+    if (!opener) return;
+    event.preventDefault(); programDialog.close(); opener.click();
+  });
   programDialog.querySelector('[data-close-program]').addEventListener('click', () => programDialog.close());
   programDialog.addEventListener('click', (event) => { if (event.target === programDialog) programDialog.close(); });
   programDialog.addEventListener('close', () => { if (programOpener) programOpener.focus({ preventScroll: true }); });
@@ -202,3 +220,45 @@ async function refreshNews() {
 }
 if (newsList) { refreshNews(); setInterval(refreshNews, 300000); }
 window.addEventListener('pagehide', () => { if (radioAudio) radioAudio.pause(); if (tvVideo) tvVideo.pause(); });
+
+// Grade editorial: somente eventos aprovados, dentro da validade e sem sobreposições.
+function renderScheduleDay(day) {
+  if (!scheduleSection) return;
+  const selectedDate = document.querySelectorAll('[data-day]')[day - 1]?.dataset.dayDate;
+  const rows = approvedSchedule.filter((entry) => entry.date === selectedDate && entry.end * 1000 > Date.now());
+  const list = document.querySelector('#schedule-entries');
+  list.replaceChildren();
+  rows.forEach((entry) => {
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'schedule-row';
+    const time = document.createElement('span'); time.textContent = entry.label;
+    const title = document.createElement('strong'); title.textContent = entry.program;
+    const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true');
+    button.append(time, title, arrow);
+    button.addEventListener('click', () => Array.from(document.querySelectorAll('.broadcast-program')).find((card) => card.dataset.programOpen === entry.program)?.click());
+    list.append(button);
+  });
+  scheduleSection.querySelector('.schedule-subtitle').textContent = rows.length ? ' · horário de Brasília' : ' · horários em atualização';
+  scheduleSection.querySelector('.schedule-summary > span').textContent = rows.length ? 'Programas previstos para este dia' : 'Conheça o catálogo da emissora';
+  document.querySelectorAll('.broadcast-program').forEach((card) => { card.hidden = rows.length > 0 && !rows.some((entry) => entry.program === card.dataset.programOpen); });
+}
+function refreshOnAir() {
+  if (!scheduleSection) return;
+  const timestamp = Date.now() / 1000;
+  const current = approvedSchedule.find((entry) => entry.start <= timestamp && timestamp < entry.end);
+  const next = approvedSchedule.find((entry) => entry.start > timestamp);
+  [['current', current], ['next', next]].forEach(([type, entry]) => {
+    const title = document.querySelector(`[data-${type}-title]`);
+    const time = document.querySelector(`[data-${type}-time]`);
+    const image = document.querySelector(`[data-${type}-image]`);
+    title.textContent = entry?.program || (type === 'current' ? 'Acompanhe a Fonte TV' : 'O que vem depois?');
+    time.textContent = entry ? new Date(entry.start * 1000).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }) + ' · ' + entry.label + ' (Brasília)' : (type === 'current' ? 'A informação do programa no ar será exibida após a confirmação da grade.' : 'Nome, horário e capa serão apresentados com a grade oficial.');
+    const metadata = Array.from(document.querySelectorAll('[data-detail-index]')).find((node) => node.dataset.title === entry?.program);
+    const source = metadata?.querySelector('img'); image.hidden = !source;
+    if (source) image.src = source.src; else image.removeAttribute('src');
+  });
+  const selected = document.querySelector('[data-day][aria-pressed="true"]');
+  renderScheduleDay(Array.from(document.querySelectorAll('[data-day]')).indexOf(selected) + 1);
+}
+document.addEventListener('fonte:day', (event) => renderScheduleDay(event.detail));
+refreshOnAir();
+if (scheduleSection) setInterval(refreshOnAir, 60000);

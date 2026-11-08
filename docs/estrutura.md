@@ -72,3 +72,7 @@ A organização permite servir e manter os assets separadamente. Não foram apli
 - `var/cache/`: cache de execução fora da raiz web, ignorado pelo Git.
 
 O áudio da rádio e o feed foram adicionados após autorização para seguir a reunião. A grade de TV continua pendente; não há horários ou programa no ar deduzidos do catálogo.
+
+## Conteúdo editorial da reunião
+
+`php/data/programs.php`, `schedule.php` e `institutional.php` concentram os campos de conteúdo. `php/services/schedule.php` valida a grade e identifica Agora/A seguir. `php/partials/program-cover.php` é compartilhado pela home e pelo catálogo. Capas em `public/assets/images/programs/`; banner em `images/hero/`. Ver `docs/conteudo-editorial.md` para preencher os materiais aprovados.

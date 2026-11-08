@@ -8,6 +8,14 @@ function e(string $value): string
 
 $content = require __DIR__ . '/data/content.php';
 $media = require __DIR__ . '/config/media.php';
+$programDetails = require __DIR__ . '/data/programs.php';
+$institutional = require __DIR__ . '/data/institutional.php';
+require_once __DIR__ . '/services/schedule.php';
+$schedule = require __DIR__ . '/data/schedule.php';
+$scheduleNow = new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo'));
+$scheduleEvents = schedule_events($schedule, $content['catalog'], $scheduleNow);
+$onAir = on_air_programs($scheduleEvents, $scheduleNow->getTimestamp());
+
 $hasTvSource = filter_var($media['tv_url'], FILTER_VALIDATE_URL) && parse_url($media['tv_url'], PHP_URL_SCHEME) === 'https';
 require_once __DIR__ . '/services/news.php';
 $news = latest_news();

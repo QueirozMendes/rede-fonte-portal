@@ -18,7 +18,7 @@ A raiz web da hospedagem deve ser exclusivamente `public/`, mantendo o PHP inter
 - Menu direto: Início, A Rede Fonte, Fonte TV, Rede Fonte News, Anuncie e Contato. Botão da rádio permanece no cabeçalho fixo.
 - Rádio oficial sem autoplay. Abrir a TV pausa a rádio; iniciar a rádio pausa a TV. Um único elemento de vídeo é movido entre home e diálogo, sem duplicar streams.
 - TV: sinal fornecido pelo usuário em 07/11/2026 configurado como padrão, substituível por `TV_STREAM_URL`. Reprodução nativa ou HLS.js, prévia muda quando permitida e controles de áudio no diálogo. Redução de movimento/economia de dados evita autoplay da prévia. O funcionamento do sinal depende de formato, disponibilidade, CORS e validação do provedor.
-- Carrossel de 25 títulos do catálogo oficial, com detalhes por diálogo e Escape. Sem grade confirmada, os sete dias representam a seleção da interface; não filtram uma programação inventada.
+- Carrossel de 25 títulos do catálogo oficial, com detalhes por diálogo, capa oficial quando disponível, botão para assistir e Escape. Sem grade confirmada, os sete dias representam a seleção da interface; não filtram uma programação inventada.
 - Duas publicações reais do Rede Fonte News, com links para o portal. Endpoint `api/news.php` consulta a API pública e usa cache de cinco minutos em `var/cache/`. Em indisponibilidade, preserva o último resultado e sua data real. O navegador consulta ao carregar e periodicamente enquanto a página está visível.
 - Contato: abre um rascunho no aplicativo de e-mail do visitante; não envia nem armazena mensagens. Não há SMTP nesta entrega.
 
@@ -50,6 +50,7 @@ O comando gera cinco HTMLs com assets locais incorporados. Mantenha os arquivos 
 
 ```sh
 php tests/smoke.php
+php tests/schedule.php
 node --check public/assets/js/site.js
 node --check public/assets/js/broadcast.js
 ```
@@ -58,10 +59,14 @@ Validar também PHP com `php -l`. O workflow executa essas verificações e a ex
 
 ## Pendências oficiais
 
-- Grade com horários e fuso, capas, sinopses e apresentadores.
+- Grade aprovada com horários e validade, seis capas restantes, sinopses e apresentadores. Já há 19 capas oficiais verificadas; ver `docs/conteudo-editorial.md`.
 - WhatsApp comercial aprovado para a Rede Fonte: definir `COMMERCIAL_WHATSAPP` com DDI e DDD. Sem ele, o CTA mantém a página de anúncio com telefone e e-mail oficiais. O WhatsApp da rádio não é presumido como comercial da TV.
-- Texto histórico e fotos oficiais mencionados na reunião. A imagem conceitual anterior só permanece na página institucional da TV e está identificada.
+- Texto histórico e fotos oficiais mencionados na reunião. A página da TV agora usa o banner oficial. O espaço da história já tem a composição lateral solicitada; os campos permanecem sem conteúdo inventado.
 
 ## Banco futuro
 
 Aplicar `database/schema.sql` quando necessário e definir as variáveis de ambiente de `.env.example`. Não há carregador automático de `.env`. A fábrica PDO está em `php/config/database.php`; usar consultas preparadas na futura camada de dados. Não salvar credenciais no repositório. Ainda não há administração/autenticação.
+
+## Complementos da reunião — 08/11/2026
+
+Detalhes dos programas também na página Fonte TV; símbolo da marca animado com redução de movimento; serviço de grade com validade editorial, virada de dia e atualização Agora/A seguir. Configuração dos conteúdos e origem das 19 capas em `docs/conteudo-editorial.md`. Sem grade aprovada, mantém o catálogo e informa horários em atualização.

@@ -18,6 +18,9 @@ CREATE TABLE schedule_slots (
   ends_at TIME NOT NULL,
   timezone VARCHAR(64) NOT NULL,
   content_rating VARCHAR(40),
+  valid_from DATE NOT NULL,
+  valid_until DATE NOT NULL,
+  CONSTRAINT schedule_validity CHECK (valid_until >= valid_from),
   CONSTRAINT valid_weekday CHECK (weekday BETWEEN 1 AND 7),
   CONSTRAINT schedule_program FOREIGN KEY (program_id) REFERENCES programs(id),
   INDEX schedule_day_start (weekday, starts_at)

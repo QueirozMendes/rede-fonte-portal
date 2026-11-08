@@ -33,6 +33,9 @@ foreach ($renderedPages as $name => $rendered) {
         if (!isset($renderedPages[$target]) || (isset($parts['fragment']) && !str_contains($renderedPages[$target], 'id="' . $parts['fragment'] . '"'))) $checks['Assets, IDs e links entre páginas'] = false;
     }
 }
+$checks['Capas oficiais e fallback identificados'] = substr_count($html, 'class="broadcast-cover cover-') === 25 && substr_count($html, 'has-official-cover') === 19 && str_contains($html, 'ARTE PROVISÓRIA');
+$checks['História preparada sem inventar fatos'] = str_contains($renderedPages['rede'], 'id="historia"') && str_contains($renderedPages['rede'], 'Conteúdo histórico em atualização.');
+$checks['Página TV abre detalhes de todos os programas'] = substr_count($renderedPages['tv'], 'data-program-open=') === 25;
 $checks['Comercial oficial preservado'] = str_contains($renderedPages['anuncie'], 'comercial@sistemafonte.com.br');
 $checks['Menu simplificado'] = !str_contains($html, 'institutional-menu') && str_contains($html, 'Rede Fonte News');
 $fixture = [['id' => 1, 'link' => 'https://redefontenews.com.br/teste/', 'title' => ['rendered' => '<b>Teste &amp; notícia</b>'], '_embedded' => ['wp:featuredmedia' => [['source_url' => 'https://evil.example/imagem.jpg']]]], ['link' => 'https://evil.example/', 'title' => ['rendered' => 'Fora da origem']]];

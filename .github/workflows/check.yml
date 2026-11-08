@@ -10,7 +10,9 @@ jobs:
       - name: Validar sintaxe PHP
         run: find php public tests tools -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Verificar página e placeholders
-        run: php tests/smoke.php
+        run: |
+          php tests/smoke.php
+          php tests/schedule.php
       - name: Verificar JavaScript
         run: |
           node --check public/assets/js/site.js

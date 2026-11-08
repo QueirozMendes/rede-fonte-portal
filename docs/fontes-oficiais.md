@@ -23,3 +23,7 @@ O formulário apenas monta um rascunho para o aplicativo de e-mail do visitante.
 ## Revisão de novembro
 
 A partir da confirmação do usuário em 03/11/2026, há botão de áudio da Fonte FM. A fonte é `https://fontefm.com/`. Logo e notícias do portal são obtidas de `https://redefontenews.com.br/`, por API pública. Consultas e limitações constam em `revisao-reuniao-2026-10-30.md`. Não foram usadas informações da rádio como se fossem programação ou contatos comerciais da TV.
+
+## Imagens da programação — 08/11/2026
+
+19 capas verificadas e banner oficial foram incorporados. Lista de fontes, seis pendências e instruções de edição em `conteudo-editorial.md`. Nenhum código do site antigo foi reutilizado.
