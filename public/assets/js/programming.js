@@ -49,7 +49,7 @@ if (typeof document !== 'undefined') {
     function showProgram(position, event = null) {
       index = (position + programs.length) % programs.length;
       const item = programs[index];
-      const source = item.querySelector('img');
+      const source = item.querySelector('[data-banner-source]') || item.querySelector('img');
       const token = ++changeToken;
       // Carrega antes da troca e evita que uma imagem lenta substitua o banner seguinte.
       const commit = (url) => {

@@ -26,4 +26,8 @@ A partir da confirmação do usuário em 03/11/2026, há botão de áudio da Fon
 
 ## Imagens da programação — 08/11/2026
 
-19 capas verificadas e banner oficial foram incorporados. Lista de fontes, seis pendências e instruções de edição em `conteudo-editorial.md`. Nenhum código do site antigo foi reutilizado.
+23 capas verificadas e banner oficial foram incorporados. Lista de fontes, duas pendências e instruções de edição em `conteudo-editorial.md`. Nenhum código do site antigo foi reutilizado.
+
+## Artes fornecidas pelo usuário no Drive
+
+21 programas atualizados com duas versões de imagem cada. Somente os programas existentes foram mantidos, por instrução explícita do usuário. Mapeamento de arquivos em `conteudo-editorial.md`.

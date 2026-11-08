@@ -59,7 +59,7 @@ Validar também PHP com `php -l`. O workflow executa essas verificações e a ex
 
 ## Pendências oficiais
 
-- Grade aprovada com horários e validade, seis capas restantes, sinopses e apresentadores. Já há 19 capas oficiais verificadas; ver `docs/conteudo-editorial.md`.
+- Grade aprovada com horários e validade, duas capas restantes, sinopses e apresentadores. Já há 23 capas oficiais verificadas; ver `docs/conteudo-editorial.md`.
 - WhatsApp comercial aprovado para a Rede Fonte: definir `COMMERCIAL_WHATSAPP` com DDI e DDD. Sem ele, o CTA mantém a página de anúncio com telefone e e-mail oficiais. O WhatsApp da rádio não é presumido como comercial da TV.
 - Texto histórico e fotos oficiais mencionados na reunião. A página da TV agora usa o banner oficial. O espaço da história já tem a composição lateral solicitada; os campos permanecem sem conteúdo inventado.
 
@@ -69,7 +69,7 @@ Aplicar `database/schema.sql` quando necessário e definir as variáveis de ambi
 
 ## Complementos da reunião — 08/11/2026
 
-Detalhes dos programas também na página Fonte TV; símbolo da marca animado com redução de movimento; serviço de grade com validade editorial, virada de dia e atualização Agora/A seguir. Configuração dos conteúdos e origem das 19 capas em `docs/conteudo-editorial.md`. Sem grade aprovada, mantém o catálogo e informa horários em atualização.
+Detalhes dos programas também na página Fonte TV; símbolo da marca animado com redução de movimento; serviço de grade com validade editorial, virada de dia e atualização Agora/A seguir. Configuração dos conteúdos e origem das 23 capas em `docs/conteudo-editorial.md`. Sem grade aprovada, mantém o catálogo e informa horários em atualização.
 
 ## Banners automáticos
 

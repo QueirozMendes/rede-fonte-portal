@@ -308,3 +308,29 @@ html.reduce-motion .brand-symbol-orbit { animation: none; }
 }
 @media(prefers-reduced-motion: reduce) { .banner-enter * { animation: none !important; } }
 html.reduce-motion .banner-enter * { animation: none !important; }
+
+/* Artes fornecidas pelo cliente em 3:2 e 16:9; exibição integral, sem cortes. */
+.broadcast-cover.has-official-cover { aspect-ratio: 3 / 2; }
+.broadcast-cover.has-official-cover > img { height: 100%; object-fit: contain; }
+.program-banner { grid-template-columns: 1.2fr 1fr; }
+.program-banner-art > img { height: auto; max-height: 440px; aspect-ratio: 16 / 9; object-fit: contain; }
+.program-dialog.landscape-program { max-width: 780px; }
+.landscape-program .program-dialog-layout { grid-template-columns: 1fr; }
+.landscape-program .program-dialog-art { min-height: 0; }
+.landscape-program .program-dialog-art > img { width: 100%; height: auto; max-height: 350px; object-fit: contain; }
+.landscape-program .program-dialog-copy { padding: 30px 35px; }
+.landscape-program .program-dialog-copy dl { display: grid; grid-template-columns: 130px 1fr; gap: 15px; }
+.landscape-program .program-dialog-copy dt, .landscape-program .program-dialog-copy dd { margin: 0; }
+@media(max-width: 700px) {
+ .program-banner { grid-template-columns: 1fr; }
+ .program-banner-art { min-height: 0; }
+ .program-banner-art > img { height: auto; }
+ .landscape-program .program-dialog-art > img { height: auto; max-height: 260px; }
+ .landscape-program .program-dialog-copy { padding: 28px 24px; }
+ .landscape-program .program-dialog-copy dl { display: block; }
+ .landscape-program .program-dialog-copy dd { margin: 8px 0 18px; }
+}
+/* Mesma altura editorial para capas oficiais e estados provisórios. */
+.broadcast-cover { min-height: 0; aspect-ratio: 3 / 2; gap: 12px; padding: 18px; }
+.broadcast-cover > strong { font-size: 24px; }
+.broadcast-cover.has-official-cover { padding: 0; }

@@ -1,41 +1,47 @@
-# Capas e conteúdo editorial — 08/11/2026
+# Capas e conteúdo editorial — atualização de 08/11/2026
 
-Imagens identificadas nos fundos dos cards da página oficial https://redefonte.com.br/site/?page_id=1936. Somente os arquivos de imagem foram usados; nenhuma marcação, CSS ou JavaScript foi incorporado. Imagens convertidas para WebP, sem redesenhar as artes. O acervo é histórico; a emissora ainda deve confirmar sua atualidade.
+O usuário forneceu a pasta https://drive.google.com/drive/folders/1eMfT4xzjC_r66NRKnYPg4SzoxxCSNdj4 e pediu atualizar somente os programas atuais. O catálogo permanece com os mesmos 25 títulos. Nenhum programa novo foi adicionado e nenhum arquivo foi alterado no Drive.
 
-| Programa | Arquivo local | Imagem publicada pela emissora |
+Foram aplicados 42 arquivos de 21 programas: versão de card em 720 × 480 e versão de banner em 1280 × 720. Apesar do nome “Portrait”, os originais dessa versão medem 1440 × 960 (3:2); os “Thumbnail” medem 1920 × 1080 (16:9). Artes exibidas integralmente, sem redesenho ou corte, convertidas para WebP. Total otimizado de aproximadamente 3 MB.
+
+23 dos 25 programas têm capas oficiais: 21 atualizadas pelo Drive e duas preservadas do site oficial (Manancial de Vida e Hora Extra). TOP 10 – Musical e Fonte Notícias continuam com artes provisórias identificadas, pois não há pastas correspondentes no material recebido. As pastas Jornal Fonte e Rede Fonte News não foram presumidas como Fonte Notícias.
+
+| Programa atual | Card fornecido | Banner fornecido |
 | --- | --- | --- |
-| Momento de Fé | `assets/images/programs/programa-02.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/03/MOMENTO-DE-FE-1.png |
-| Fonte da Vida Brasília | `assets/images/programs/programa-03.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/03/Fonte-da-Vida-DF_Prancheta-1.jpg |
-| Tio Uli | `assets/images/programs/programa-04.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/03/Logos-Programas_Prancheta-1-copia-4.png |
-| Placar Esportivo | `assets/images/programs/programa-05.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/03/Placar-Esportivo_Prancheta-1.jpg |
-| De bem com a vida | `assets/images/programs/programa-06.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/03/De-bem-com-a-vida_Prancheta-1.jpg |
-| Viola na Fonte | `assets/images/programs/programa-07.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/03/Viola-na-Fonte_Prancheta-1.jpg |
-| Universo Politheia | `assets/images/programs/programa-08.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/04/Universo-Politheia.png |
-| Gospel Show | `assets/images/programs/programa-09.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/04/BANNERS-PROGRAMAS-SITE-REDE-FONTE-1.png |
-| Vida e Você | `assets/images/programs/programa-10.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/03/Vida-e-Voce_Prancheta-1.jpg |
-| Manancial de Vida | `assets/images/programs/programa-11.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/04/Manacial-de-Vida_Prancheta-1.jpg |
-| Profetizando Vidas | `assets/images/programs/programa-12.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/04/Profetizando-Vida_Prancheta-1.jpg |
-| De Tudo um Pouco | `assets/images/programs/programa-13.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/04/De-tudo-um-pouco_Prancheta-1.jpg |
-| Hora Extra | `assets/images/programs/programa-14.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/04/Hora-Extra_Prancheta-1.jpg |
-| Palavra de Vida | `assets/images/programs/programa-15.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/06/Palavra-de-Vida_Prancheta-1-copia-2.png |
-| Hora da Saúde | `assets/images/programs/programa-16.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/07/HORA-DA-SAUDE-6.png |
-| Cine Fonte | `assets/images/programs/programa-17.webp` | https://redefonte.com.br/site/wp-content/uploads/2023/05/CINE-FONTE-1.png |
-| Tudo Junto & Misturado | `assets/images/programs/programa-18.webp` | https://redefonte.com.br/site/wp-content/uploads/2023/05/TUDO-JUNTO-E-MISTURADO_Prancheta-1-copia-10-1.png |
-| Contagem Regressiva | `assets/images/programs/programa-19.webp` | https://redefonte.com.br/site/wp-content/uploads/2023/05/CONTAGEM-REGRESSIVA-2.png |
-| Fonte Esporte | `assets/images/programs/programa-20.webp` | https://redefonte.com.br/site/wp-content/uploads/2022/04/FONTE-ESPORTE.png |
+| Momento de Fé | [Card](https://drive.google.com/file/d/1qTNKfuzLld_X4YbLcJStHXwSIbWNfkY9/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1tP2J1Fx1IKTMewRZomreRb0sEgu8tQvY/view?usp=drivesdk) |
+| Fonte da Vida Brasília | [Card](https://drive.google.com/file/d/1UPb9IDUYoJlVPZHwENEtYkLuIAYzlSbS/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1uYfSk5Y-5IYCYqnw64akCPMPd3Etlj0F/view?usp=drivesdk) |
+| Tio Uli | [Card](https://drive.google.com/file/d/1mInc_9LzuHq8bFV7hHMoAmeza9j7N7YA/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1yOsHeb2xtbr3mT1HYa2115OVR3bi71L2/view?usp=drivesdk) |
+| Placar Esportivo | [Card](https://drive.google.com/file/d/1DALw8fvkIXGiXZ72oJyqSmI60UsEsaqU/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1j90YVhpl8uRFAA7KXnZT7vtgNKVGTAWy/view?usp=drivesdk) |
+| De bem com a vida | [Card](https://drive.google.com/file/d/1D5FqyAuIMTOEFF7GF9PrJ3wFTXzW5YLg/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1pl-cglE1Trqtt7DNfMI959RaQOQvJnQt/view?usp=drivesdk) |
+| Viola na Fonte | [Card](https://drive.google.com/file/d/1P51HyTvT7PNXELuBbk2lnYXOZPiO9nVO/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1wK4kGC9JsdRepmU9IQfno-EytyQ6zLYi/view?usp=drivesdk) |
+| Universo Politheia | [Card](https://drive.google.com/file/d/1BBPbLGOE56uKOKiKEbPQcFBPKxb5bWN2/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1o2VPMdjnTpixX-Mvo2u9KAS-kLRX1_tQ/view?usp=drivesdk) |
+| Gospel Show | [Card](https://drive.google.com/file/d/1H8yEREJ3CvKsHkBR3ZWUT_vPqMkWHFoh/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1XZVG7vBGyuMnhaeSzIQ0E3meMbSgkXdM/view?usp=drivesdk) |
+| Vida e Você | [Card](https://drive.google.com/file/d/1I6LyVONLTt0Jh3SjiT5Rcb8FdfHZelRL/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1lg7PDH67Pfmf-Og-DJ_zOz09xdMshwmh/view?usp=drivesdk) |
+| Profetizando Vidas | [Card](https://drive.google.com/file/d/1XtNgp_7mHMXkmTmmi88KHTLgdxlv3jFK/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1aHsTgLpUxY807-XrOA8F2n4oWzM4hS35/view?usp=drivesdk) |
+| De Tudo um Pouco | [Card](https://drive.google.com/file/d/18AJOO_MP2iXQalp2n_EPZIjtIdi_JE88/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1guPcgSKS5oXvhCU20oo8cqczVzhJGEpJ/view?usp=drivesdk) |
+| Palavra de Vida | [Card](https://drive.google.com/file/d/15g9OMWI77wmjPVFxxs3ENp4S58dp6GRv/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1SzVj8IRLXpK8vKuhGGBovykAcABu_sNg/view?usp=drivesdk) |
+| Hora da Saúde | [Card](https://drive.google.com/file/d/1NwQQ3yGmxazgqdSY2JeZJXIghliF1CrV/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1uYwLs-Tm1UYHp76YNvd3COZQPCa8lv0f/view?usp=drivesdk) |
+| Cine Fonte | [Card](https://drive.google.com/file/d/1N3wD-LDJ1_DRSQSNkcf4vCrxWANj5j5k/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/12EenYIesxthP4dkNZAaxzax4ff_axOM9/view?usp=drivesdk) |
+| Tudo Junto & Misturado | [Card](https://drive.google.com/file/d/1p1duZJbSANruzJVuuT_guf8SdF-0b-S3/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/193yC55BNWiC3S9EY7u1SYkKV6IOTvgZr/view?usp=drivesdk) |
+| Contagem Regressiva | [Card](https://drive.google.com/file/d/17zoSnckEyXtHtu20bmF5KVgbGIOyhopW/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1MjIKIK37ncx901eCRitNLVF2G3FB0DEd/view?usp=drivesdk) |
+| Fonte Esporte | [Card](https://drive.google.com/file/d/1iaxuibRASyTTGCgEi7DHTQwp-BtQa5eZ/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1rmREKb3jevOwhetm8KnDHJy-MgGW_xKK/view?usp=drivesdk) |
+| TIT Cast | [Card](https://drive.google.com/file/d/17K1_Rfbcy7Ss6Ro4vgXQSgp981ZCsd0w/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1YHOF-5qk94gtsfhjaiqstlxRCUs2F3Pd/view?usp=drivesdk) |
+| Fábio Sousa Com Você | [Card](https://drive.google.com/file/d/1FupapkHqbzYLn9gn13guv_ZbFDO1lRhL/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1X-vw-bhwdhOE2IOgBQOx6CD0LKDr-2ZK/view?usp=drivesdk) |
+| Fé e Oração | [Card](https://drive.google.com/file/d/1Bb_MVM4TIH0hXsKNCQ7RHqJR_8LpqTE1/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1g_0rkKdqjdqqFwXtPHm4Y1_W8gLQ9XSX/view?usp=drivesdk) |
+| Identidade.com | [Card](https://drive.google.com/file/d/16ZMBfdAzstlarLMDt1dlCZN071_jkfjW/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1GYYxrRh0FZusuJ8qE6BqpYlbq-8YqAgH/view?usp=drivesdk) |
 
-## Capas ainda pendentes
+## Organização e uso
 
-- TOP 10 – Musical: o arquivo publicado como Top-10 contém a arte de Gospel Show. Não foi associado ao título.
-- TIT Cast, Fábio Sousa Com Você, Fé e Oração, Fonte Notícias e Identidade.com: os links de imagem publicados retornaram HTML em duas consultas. Mantidos os títulos oficiais e as artes provisórias identificadas.
+Arquivos em `public/assets/images/programs/`, com sufixos `-drive.webp` (card) e `-banner-drive.webp` (banner). As versões antigas substituídas foram removidas do projeto; as duas capas legadas ainda usadas permanecem. Originais e manifestos de conferência ficam fora do repositório.
 
-Banner da página Fonte TV: https://redefonte.com.br/site/wp-content/uploads/2025/03/FONTE-TV-BANNER.png, salvo em `assets/images/hero/fonte-tv-oficial.webp`. Substitui a imagem conceitual na página da TV.
+`php/data/programs.php` define `image`, `banner_image`, dimensões do card, `synopsis` e `presenter`. Home e página Fonte TV usam o mesmo componente de capa. O banner automático usa a versão horizontal; o diálogo usa o card e respeita sua proporção. O exportador incorpora as duas versões sem exigir login no Drive para visualizar a apresentação.
 
-## Inserção dos materiais aprovados
+## Materiais ainda necessários
 
-- `php/data/programs.php`: `image`, `synopsis` e `presenter` por índice do catálogo. Guardar capas em `public/assets/images/programs/`.
-- `php/data/schedule.php`: preencher validade `valid_from`/`valid_until` (YYYY-MM-DD), dias ISO 1–7 e entradas `program`, `start`, `end`. Usar título exato do catálogo e HH:MM. A duração pode cruzar a meia-noite. A grade é interpretada em America/Sao_Paulo, rejeita sobreposições e não publica períodos não aprovados. O navegador atualiza Agora/A seguir a cada minuto; os dias filtram os cards apenas quando há grade válida.
-- `php/data/institutional.php`: inserir parágrafos da história, caminho da fotografia em `assets/images/institutional/` e texto alternativo. O texto do carrossel mencionado na reunião não foi disponibilizado nas páginas oficiais consultadas.
-- `COMMERCIAL_WHATSAPP`: número aprovado com 55, DDD e número. Sem número aprovado, o contato comercial continua apontando para telefone e e-mail oficiais.
+- TOP 10 – Musical e Fonte Notícias: capas e banners correspondentes.
+- Sinopses e nomes dos apresentadores aprovados. Os dados não foram deduzidos das imagens.
+- Grade atual com horários, dias e validade: preencher `php/data/schedule.php`. Títulos devem coincidir com o catálogo; usar HH:MM, dias ISO 1–7 e datas YYYY-MM-DD. Fuso America/Sao_Paulo. Não publicar dados de exemplo.
+- História e fotografia: preencher `php/data/institutional.php`; imagens em `assets/images/institutional/`.
+- WhatsApp comercial aprovado: configurar `COMMERCIAL_WHATSAPP` com DDI 55 e DDD.
 
-A implementação está preparada; horários, sinopses, apresentadores, história, fotografia e WhatsApp permanecem dependentes de material aprovado. Não confundir estrutura implementada com conteúdo recebido.
+O banner institucional da TV continua sendo o publicado em https://redefonte.com.br/site/wp-content/uploads/2025/03/FONTE-TV-BANNER.png.

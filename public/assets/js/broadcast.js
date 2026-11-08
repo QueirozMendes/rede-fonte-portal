@@ -165,6 +165,7 @@ if (programDialog && typeof programDialog.showModal === 'function') {
     const metadata = programDialog.querySelector(`[data-detail-index="${Number(button.dataset.programIndex)}"]`);
     const image = programDialog.querySelector('[data-program-detail-image]');
     const source = metadata?.querySelector('img');
+    programDialog.classList.toggle('landscape-program', Boolean(source && source.width > source.height));
     image.hidden = !source;
     if (source) { image.src = source.src; image.alt = 'Capa de ' + button.dataset.programOpen; } else image.removeAttribute('src');
     programDialog.querySelector('.program-symbol').hidden = Boolean(source);

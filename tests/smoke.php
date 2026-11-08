@@ -33,7 +33,7 @@ foreach ($renderedPages as $name => $rendered) {
         if (!isset($renderedPages[$target]) || (isset($parts['fragment']) && !str_contains($renderedPages[$target], 'id="' . $parts['fragment'] . '"'))) $checks['Assets, IDs e links entre páginas'] = false;
     }
 }
-$checks['Capas oficiais e fallback identificados'] = substr_count($html, 'class="broadcast-cover cover-') === 25 && substr_count($html, 'has-official-cover') === 19 && str_contains($html, 'ARTE PROVISÓRIA');
+$checks['Capas oficiais e fallback identificados'] = substr_count($html, 'class="broadcast-cover cover-') === 25 && substr_count($html, 'has-official-cover') === 23 && str_contains($html, 'ARTE PROVISÓRIA');
 $checks['História preparada sem inventar fatos'] = str_contains($renderedPages['rede'], 'id="historia"') && str_contains($renderedPages['rede'], 'Conteúdo histórico em atualização.');
 $checks['Página TV abre detalhes de todos os programas'] = substr_count($renderedPages['tv'], 'data-program-open=') === 25;
 $checks['Banner de vitrine sem horário inventado'] = str_contains($html, 'data-program-banner') && str_contains($html, 'CONHEÇA NOSSOS PROGRAMAS') && !str_contains($html, 'NA PROGRAMAÇÃO AGORA');
