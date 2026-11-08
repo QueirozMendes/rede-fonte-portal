@@ -17,5 +17,7 @@ jobs:
         run: |
           node --check public/assets/js/site.js
           node --check public/assets/js/broadcast.js
+          node --check public/assets/js/programming.js
+          node tests/programming.js
       - name: Verificar exportação offline
         run: php tools/export-preview.php /tmp/fonte-tv-apresentacao.html

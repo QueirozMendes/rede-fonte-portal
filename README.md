@@ -70,3 +70,7 @@ Aplicar `database/schema.sql` quando necessário e definir as variáveis de ambi
 ## Complementos da reunião — 08/11/2026
 
 Detalhes dos programas também na página Fonte TV; símbolo da marca animado com redução de movimento; serviço de grade com validade editorial, virada de dia e atualização Agora/A seguir. Configuração dos conteúdos e origem das 19 capas em `docs/conteudo-editorial.md`. Sem grade aprovada, mantém o catálogo e informa horários em atualização.
+
+## Banners automáticos
+
+Vitrine com troca a cada oito segundos, controles e pausa; com grade válida, dá prioridade ao programa no ar. Grade sincronizada por API de leitura, sem recarregar a página, com relógio do servidor e troca nos limites de horário. Ver `docs/automacao-programacao.md`. Testar com `node tests/programming.js`.

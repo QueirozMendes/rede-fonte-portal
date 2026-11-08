@@ -14,3 +14,7 @@ Extraia todo o ZIP. Abra `fonte-tv-apresentacao.html` no navegador e mantenha `r
 8. **Páginas internas:** A Rede Fonte, Fonte TV, Anuncie e Contato permanecem acessíveis pelo menu simplificado.
 
 A apresentação visual funciona sem servidor. Áudio, transmissão, notícias completas, telefone, mapa e e-mail dependem de internet ou dos aplicativos correspondentes. O formulário apenas prepara um rascunho de e-mail. Nada foi publicado em produção.
+
+## Banners de programação
+
+A vitrine alterna os programas a cada oito segundos, com controles e pausa. Com movimento reduzido, a troca é manual. Quando houver grade válida, o banner acompanha o programa no ar; até lá, é identificado como vitrine. A sincronização da grade pelo servidor é exclusiva da versão PHP.

@@ -278,3 +278,33 @@
 html.reduce-motion .brand-symbol-orbit { animation: none; }
 
 .brand-sculpture .brand-symbol img { transform: none; filter: none; opacity: 1; }
+
+/* Banner editorial: vitrine rotativa sem atribuir horários não confirmados. */
+.program-banner { margin-block: 65px 0; display: grid; grid-template-columns: .65fr 1.35fr; background: #e7efed; border: 1px solid #c9dcd7; border-radius: 10px; overflow: hidden; }
+.program-banner-art { position: relative; min-height: 370px; background: #0b344b; display: grid; place-items: center; }
+.program-banner-art > img { width: 100%; height: 370px; object-fit: contain; display: block; }
+.banner-image-note { position: absolute; font-size: 10px; color: #b5d1d6; padding: 25px; text-align: center; }
+.program-banner-copy { padding: 45px 55px 35px; align-self: center; min-width: 0; }
+.program-banner-copy .eyebrow { font-size: 9px; color: #356e6b; }
+.program-banner-copy h2 { font-size: clamp(32px, 3.6vw, 52px); font-weight: 550; letter-spacing: -1.7px; line-height: 1.1; margin: 20px 0; overflow-wrap: anywhere; }
+.program-banner-copy > p:not(.eyebrow) { font-size: 13px; color: #496871; max-width: 520px; }
+.program-banner-actions { display: flex; gap: 25px; align-items: center; margin-top: 25px; flex-wrap: wrap; }
+.program-banner-actions .button { font-size: 11px; padding: 13px 20px; }
+.program-banner-actions .text-link { font-size: 11px; }
+.banner-controls { display: flex; align-items: center; gap: 10px; margin-top: 25px; }
+.banner-controls button { border: 1px solid #aac4bd; border-radius: 4px; color: #1c4c53; background: transparent; font: inherit; padding: 8px 13px; font-size: 10px; cursor: pointer; }
+.banner-controls button:disabled { opacity: .55; cursor: default; }
+.banner-controls > span { margin-left: auto; font-size: 10px; color: #496871; }
+.program-banner-copy > .banner-mode-note { font-size: 9px !important; margin: 15px 0 0; }
+.banner-enter .program-banner-art > img { animation: banner-fade .5s ease-out; }
+.banner-enter .program-banner-copy h2 { animation: banner-fade .4s ease-out; }
+@keyframes banner-fade { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media(max-width: 700px) {
+  .program-banner { grid-template-columns: 1fr; margin-top: 35px; }
+  .program-banner-art { min-height: 260px; }
+  .program-banner-art > img { height: 260px; }
+  .program-banner-copy { padding: 30px 25px; }
+  .program-banner-copy h2 { font-size: 34px; }
+}
+@media(prefers-reduced-motion: reduce) { .banner-enter * { animation: none !important; } }
+html.reduce-motion .banner-enter * { animation: none !important; }

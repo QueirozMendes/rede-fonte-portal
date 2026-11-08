@@ -149,6 +149,10 @@ if (programCarousel) {
   });
 }
 const scheduleSection = document.querySelector('[data-schedule]');
+let programmingClockOffset = scheduleSection && location.protocol !== 'file:' && document.documentElement.dataset.offlinePreview !== 'true' ? Number(scheduleSection.dataset.serverTime) * 1000 - Date.now() : 0;
+if (!Number.isFinite(programmingClockOffset)) programmingClockOffset = 0;
+const programmingNow = () => Date.now() + programmingClockOffset;
+let programmingTimer = null;
 let approvedSchedule = [];
 try { approvedSchedule = JSON.parse(scheduleSection?.dataset.schedule || document.querySelector('[data-program-schedule]')?.dataset.programSchedule || '[]'); } catch (_) { /* Sem grade confirmada. */ }
 const programDialog = document.querySelector('#program-dialog');
@@ -166,7 +170,7 @@ if (programDialog && typeof programDialog.showModal === 'function') {
     programDialog.querySelector('.program-symbol').hidden = Boolean(source);
     programDialog.querySelector('[data-program-synopsis]').textContent = metadata?.dataset.synopsis || 'Sinopse oficial em atualização.';
     programDialog.querySelector('[data-program-presenter]').textContent = metadata?.dataset.presenter || 'Informação em atualização.';
-    const slots = approvedSchedule.filter((entry) => entry.program === button.dataset.programOpen && entry.end * 1000 > Date.now());
+    const slots = approvedSchedule.filter((entry) => entry.program === button.dataset.programOpen && entry.end * 1000 > programmingNow());
     programDialog.querySelector('[data-program-times]').textContent = slots.length ? slots.map((entry) => new Date(entry.start * 1000).toLocaleDateString('pt-BR', { weekday: 'long', timeZone: 'America/Sao_Paulo' }) + ' · ' + entry.label).join(' / ') + ' (Brasília)' : 'Horários em atualização.';
     programDialog.showModal();
   }));
@@ -225,7 +229,7 @@ window.addEventListener('pagehide', () => { if (radioAudio) radioAudio.pause(); 
 function renderScheduleDay(day) {
   if (!scheduleSection) return;
   const selectedDate = document.querySelectorAll('[data-day]')[day - 1]?.dataset.dayDate;
-  const rows = approvedSchedule.filter((entry) => entry.date === selectedDate && entry.end * 1000 > Date.now());
+  const rows = approvedSchedule.filter((entry) => entry.date === selectedDate && entry.end * 1000 > programmingNow());
   const list = document.querySelector('#schedule-entries');
   list.replaceChildren();
   rows.forEach((entry) => {
@@ -243,9 +247,9 @@ function renderScheduleDay(day) {
 }
 function refreshOnAir() {
   if (!scheduleSection) return;
-  const timestamp = Date.now() / 1000;
-  const current = approvedSchedule.find((entry) => entry.start <= timestamp && timestamp < entry.end);
-  const next = approvedSchedule.find((entry) => entry.start > timestamp);
+  const timestamp = programmingNow() / 1000;
+  const { current, next } = FonteProgramming.select(approvedSchedule, timestamp);
+  document.dispatchEvent(new CustomEvent('fonte:on-air', { detail: { current, next } }));
   [['current', current], ['next', next]].forEach(([type, entry]) => {
     const title = document.querySelector(`[data-${type}-title]`);
     const time = document.querySelector(`[data-${type}-time]`);
@@ -254,11 +258,46 @@ function refreshOnAir() {
     time.textContent = entry ? new Date(entry.start * 1000).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }) + ' · ' + entry.label + ' (Brasília)' : (type === 'current' ? 'A informação do programa no ar será exibida após a confirmação da grade.' : 'Nome, horário e capa serão apresentados com a grade oficial.');
     const metadata = Array.from(document.querySelectorAll('[data-detail-index]')).find((node) => node.dataset.title === entry?.program);
     const source = metadata?.querySelector('img'); image.hidden = !source;
-    if (source) image.src = source.src; else image.removeAttribute('src');
+    if (source) { image.src = source.src; image.alt = 'Capa de ' + entry.program; } else image.removeAttribute('src');
+  });
+  // Recalcula as datas no fuso da emissora, inclusive se a aba ficar aberta à meia-noite.
+  const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(programmingNow()));
+  const dateParts = localDate.split('-').map(Number);
+  const calendarDate = new Date(Date.UTC(dateParts[0], dateParts[1] - 1, dateParts[2]));
+  const weekday = (calendarDate.getUTCDay() + 6) % 7;
+  document.querySelectorAll('[data-day]').forEach((button, index) => {
+    const target = new Date(calendarDate); target.setUTCDate(target.getUTCDate() + (index - weekday + 7) % 7);
+    button.dataset.dayDate = target.toISOString().slice(0, 10);
   });
   const selected = document.querySelector('[data-day][aria-pressed="true"]');
   renderScheduleDay(Array.from(document.querySelectorAll('[data-day]')).indexOf(selected) + 1);
 }
 document.addEventListener('fonte:day', (event) => renderScheduleDay(event.detail));
-refreshOnAir();
-if (scheduleSection) setInterval(refreshOnAir, 60000);
+function scheduleProgrammingUpdate() {
+  clearTimeout(programmingTimer);
+  if (!scheduleSection || document.hidden) return;
+  refreshOnAir();
+  programmingTimer = setTimeout(scheduleProgrammingUpdate, FonteProgramming.nextDelay(approvedSchedule, programmingNow() / 1000));
+}
+let programmingRequest = false;
+async function syncProgramming() {
+  if (!scheduleSection || document.hidden || programmingRequest || location.protocol === 'file:' || document.documentElement.dataset.offlinePreview === 'true') return;
+  programmingRequest = true;
+  const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch('api/programming.php', { cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+    if (!response.ok) return;
+    const data = await response.json();
+    const names = Array.from(document.querySelectorAll('[data-detail-index]')).map((item) => item.dataset.title);
+    if (!Number.isFinite(data.server_time) || !Array.isArray(data.events) || !data.events.every((item, index) => Number.isFinite(item.start) && Number.isFinite(item.end) && item.start < item.end && names.includes(item.program) && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && (index === 0 || item.start >= data.events[index - 1].end))) return;
+    approvedSchedule = data.events;
+    programmingClockOffset = data.server_time * 1000 - Date.now();
+    scheduleProgrammingUpdate();
+  } catch (_) { /* Preserva a grade já validada, sem prolongar nenhum evento além do seu fim. */ }
+  finally { clearTimeout(timeout); programmingRequest = false; }
+}
+scheduleProgrammingUpdate();
+if (scheduleSection) { syncProgramming(); setInterval(syncProgramming, 60000); }
+document.addEventListener('visibilitychange', () => { scheduleProgrammingUpdate(); if (!document.hidden) syncProgramming(); });
+window.addEventListener('pageshow', () => { scheduleProgrammingUpdate(); syncProgramming(); });
+window.addEventListener('pagehide', () => clearTimeout(programmingTimer));
