@@ -311,11 +311,17 @@ function refreshOnAir() {
     const title = document.querySelector(`[data-${type}-title]`);
     const time = document.querySelector(`[data-${type}-time]`);
     const image = document.querySelector(`[data-${type}-image]`);
-    title.textContent = entry?.program || (type === 'current' ? 'Acompanhe a Fonte TV' : 'O que vem depois?');
-    time.textContent = entry ? new Date(entry.start * 1000).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }) + ' · ' + entry.label + ' (Brasília)' : (type === 'current' ? 'A informação do programa no ar será exibida após a confirmação da grade.' : 'Nome, horário e capa serão apresentados com a grade oficial.');
-    const metadata = Array.from(document.querySelectorAll('[data-detail-index]')).find((node) => node.dataset.title === entry?.program);
-    const source = metadata?.querySelector('img'); image.hidden = !source;
-    if (source) { image.src = source.src; image.alt = 'Capa de ' + entry.program; } else image.removeAttribute('src');
+    const card = document.querySelector(`[data-on-air-card="${type}"]`);
+    const programTitle = entry?.program || card.dataset.fallbackTitle;
+    title.textContent = programTitle;
+    time.textContent = entry ? new Date(entry.start * 1000).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }) + ' · ' + entry.label + ' (Brasília)' : 'Programa do catálogo da Fonte TV. Horários de exibição em atualização.';
+    card.querySelector('[data-card-label]').textContent = entry ? (type === 'current' ? 'ASSISTA AGORA' : 'PRÓXIMO PROGRAMA') : (type === 'current' ? 'EM DESTAQUE' : 'CONHEÇA TAMBÉM');
+    const metadata = Array.from(document.querySelectorAll('[data-detail-index]')).find((node) => node.dataset.title === programTitle);
+    const source = metadata?.querySelector('[data-banner-source]') || metadata?.querySelector('img');
+    const url = source?.src || document.querySelector('.brand img').src;
+    image.hidden = false;
+    if (image.src !== url) image.src = url;
+    image.alt = source ? 'Banner de ' + programTitle : 'Rede Fonte · capa em atualização';
   });
   // Recalcula as datas no fuso da emissora, inclusive se a aba ficar aberta à meia-noite.
   const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(programmingNow()));

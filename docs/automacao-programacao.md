@@ -26,3 +26,7 @@ O HTML de apresentação contém a vitrine e a grade disponível na exportação
 - `tests/programming.js` e `tests/schedule.php`: limites de horário, pausas, validade e prioridade da grade.
 
 Nenhuma grade de exemplo foi publicada. A automação está implementada; sua identificação do programa no ar depende da grade real.
+
+## Banners dos dois cards
+
+Os cards da seção Na nossa tela sempre exibem artes dos programas. Com grade válida, mostram o programa no ar e o próximo, usando primeiro a versão horizontal. Sem evento aprovado, apresentam Momento de Fé e Fábio Sousa Com Você como destaques do catálogo, com rótulos Em destaque e Conheça também, sem atribuir horários. Os botões Ampliar transmissão e Explorar a grade foram preservados. A composição exibe as imagens integralmente acima dos textos, inclusive na apresentação HTML.
