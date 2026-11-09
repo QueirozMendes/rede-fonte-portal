@@ -36,7 +36,7 @@ if (typeof document !== 'undefined') {
     let focusInside = false;
     let changeToken = 0;
     let timer = null;
-    const reduced = () => motion.matches || document.documentElement.classList.contains('reduce-motion');
+    const reduced = () => document.documentElement.classList.contains('reduce-motion') || (motion.matches && !document.documentElement.classList.contains('motion-user-opt-in'));
     function updateControls() {
       controls.hidden = false;
       const stopped = paused || reduced();

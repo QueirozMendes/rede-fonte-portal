@@ -267,8 +267,8 @@
   .commercial-contact > a > strong { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *:before, *:after { animation: none !important; transition: none !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  html:not(.motion-user-opt-in) *, html:not(.motion-user-opt-in) *:before, html:not(.motion-user-opt-in) *:after { animation: none !important; transition: none !important; }
+  html:not(.motion-user-opt-in)::view-transition-group(*), html:not(.motion-user-opt-in)::view-transition-old(*), html:not(.motion-user-opt-in)::view-transition-new(*) { animation: none !important; }
 }
 html.reduce-motion { scroll-behavior: auto; }
 html.reduce-motion *, html.reduce-motion *:before, html.reduce-motion *:after { animation: none !important; transition: none !important; }

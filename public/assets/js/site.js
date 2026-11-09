@@ -56,25 +56,29 @@ days.forEach((button, index) => {
   });
 });
 
-// Movimento progressivo; a preferência do sistema e o controle manual têm prioridade.
+// O sistema define o padrão; uma escolha explícita vale somente neste site.
 const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle = document.querySelector('.motion-toggle');
-let manuallyReduced = false;
-try { manuallyReduced = localStorage.getItem('fonte-reduce-motion') === 'true'; } catch (_) { /* Armazenamento opcional. */ }
+let motionChoice = null;
+try {
+  const saved = localStorage.getItem('fonte-motion-choice');
+  motionChoice = saved === 'on' || saved === 'off' ? saved : localStorage.getItem('fonte-reduce-motion') === 'true' ? 'off' : null;
+} catch (_) { /* Armazenamento opcional. */ }
 const updateMotion = () => {
-  const reduced = manuallyReduced || motionMedia.matches;
+  const reduced = motionChoice === 'off' || (motionMedia.matches && motionChoice !== 'on');
+  document.documentElement.classList.toggle('motion-user-opt-in', motionChoice === 'on');
   document.documentElement.classList.toggle('reduce-motion', reduced);
   if (motionToggle) {
     motionToggle.setAttribute('aria-pressed', String(reduced));
-    motionToggle.textContent = reduced ? (motionMedia.matches ? 'Movimento reduzido pelo sistema' : 'Ativar movimento') : 'Reduzir movimento';
-    motionToggle.disabled = motionMedia.matches;
+    motionToggle.textContent = reduced ? 'Ativar efeitos visuais' : 'Reduzir movimento';
+    motionToggle.disabled = false;
   }
 };
 if (motionToggle) {
   motionToggle.hidden = false;
   motionToggle.addEventListener('click', () => {
-    manuallyReduced = !manuallyReduced;
-    try { localStorage.setItem('fonte-reduce-motion', String(manuallyReduced)); } catch (_) { /* Sem persistência. */ }
+    motionChoice = document.documentElement.classList.contains('reduce-motion') ? 'on' : 'off';
+    try { localStorage.setItem('fonte-motion-choice', motionChoice); } catch (_) { /* Sem persistência. */ }
     updateMotion();
   });
 }

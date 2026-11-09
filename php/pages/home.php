@@ -8,8 +8,8 @@ $today = (int) (new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo
   <meta name="description" content="Bem-vindo à Rede Fonte. TV, rádio e informação em um só lugar. Conheça a programação da Fonte TV e acompanhe o Rede Fonte News.">
   <title>Rede Fonte | Bem-vindo à nossa rede</title>
   <link rel="icon" type="image/png" href="assets/images/brand/rede-fonte-logo.png">
-  <link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/experience.css"><link rel="stylesheet" href="assets/css/broadcast.css">
-  <?php if ($hasTvSource): ?><script src="assets/js/vendor/hls.min.js" defer></script><?php endif; ?><script src="assets/js/site.js" defer></script><script src="assets/js/programming.js" defer></script><script src="assets/js/broadcast.js" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/experience.css"><link rel="stylesheet" href="assets/css/broadcast.css"><link rel="stylesheet" href="assets/css/motion.css">
+  <?php if ($hasTvSource): ?><script src="assets/js/vendor/hls.min.js" defer></script><?php endif; ?><script src="assets/js/site.js" defer></script><script src="assets/js/programming.js" defer></script><script src="assets/js/broadcast.js" defer></script><script src="assets/js/motion.js" defer></script>
 </head>
 <body class="broadcast-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>

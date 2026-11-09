@@ -78,3 +78,7 @@ Vitrine com troca a cada oito segundos, controles e pausa; com grade válida, d�
 ## Abertura cinematográfica
 
 A home usa a TV ao vivo como fundo silencioso com overlay, mantendo os textos e Explorar programação. Play discreto abre o mesmo vídeo com som; controle de pausa da prévia e respeito a movimento reduzido. Detalhes em `docs/abertura-cinematografica.md`.
+
+## Acabamento e movimento
+
+Camada progressiva sem dependências em `assets/css/motion.css` e `assets/js/motion.js`. Entradas de títulos e cards, profundidade na rolagem, luz no cursor e reflexo nos botões. Movimento reduzido e dispositivos móveis recebem tratamento próprio. Ver `docs/movimento-e-acabamento.md`.

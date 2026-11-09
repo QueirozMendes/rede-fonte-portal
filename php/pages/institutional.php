@@ -19,10 +19,10 @@ $intro = [
   <link rel="icon" type="image/png" href="assets/images/brand/rede-fonte-logo.png">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/experience.css">
-  <link rel="stylesheet" href="assets/css/broadcast.css">
+  <link rel="stylesheet" href="assets/css/broadcast.css"><link rel="stylesheet" href="assets/css/motion.css">
   <?php if ($hasTvSource): ?><script src="assets/js/vendor/hls.min.js" defer></script><?php endif; ?>
   <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/programming.js" defer></script><script src="assets/js/broadcast.js" defer></script>
+  <script src="assets/js/programming.js" defer></script><script src="assets/js/broadcast.js" defer></script><script src="assets/js/motion.js" defer></script>
 </head>
 <body class="institutional-page page-<?= e($page) ?>">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>

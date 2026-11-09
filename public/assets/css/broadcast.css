@@ -274,7 +274,7 @@
   .schedule-row { grid-template-columns: 95px 1fr 15px; gap: 10px; padding-inline: 0; }
   .schedule-row > span { font-size: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .brand-symbol-orbit { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-user-opt-in) .brand-symbol-orbit { animation: none; } }
 html.reduce-motion .brand-symbol-orbit { animation: none; }
 
 .brand-sculpture .brand-symbol img { transform: none; filter: none; opacity: 1; }
@@ -306,7 +306,7 @@ html.reduce-motion .brand-symbol-orbit { animation: none; }
   .program-banner-copy { padding: 30px 25px; }
   .program-banner-copy h2 { font-size: 34px; }
 }
-@media(prefers-reduced-motion: reduce) { .banner-enter * { animation: none !important; } }
+@media(prefers-reduced-motion: reduce) { html:not(.motion-user-opt-in) .banner-enter * { animation: none !important; } }
 html.reduce-motion .banner-enter * { animation: none !important; }
 
 /* Artes fornecidas pelo cliente em 3:2 e 16:9; exibição integral, sem cortes. */

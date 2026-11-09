@@ -91,7 +91,7 @@ function showTvUnavailable(message) {
 function tryTvPreview() {
   if (!tvVideo || !tvStage || !tvStage.dataset.source || tvDialog?.open || previewPaused || document.hidden || (radioAudio && !radioAudio.paused)) return;
   tvVideo.muted = true;
-  if (!previewRequested && (document.documentElement.classList.contains('reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData)) { updatePreviewUI(); return; }
+  if (!previewRequested && (document.documentElement.classList.contains('reduce-motion') || (window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-user-opt-in')) || navigator.connection?.saveData)) { updatePreviewUI(); return; }
   tvVideo.play().catch(() => {
     tvStage.querySelector('[data-tv-caption]').textContent = 'Use o play para assistir';
   });
@@ -140,7 +140,7 @@ if (previewToggle && tvVideo && tvStage?.dataset.source) {
   });
   ['playing', 'pause', 'loadeddata', 'waiting', 'error'].forEach((event) => tvVideo.addEventListener(event, updatePreviewUI));
   document.addEventListener('visibilitychange', () => { if (document.hidden && !tvDialog?.open) tvVideo.pause(); else if (!document.hidden) tryTvPreview(); });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => { if (event.matches && !tvDialog?.open) { previewRequested = false; tvVideo.pause(); } });
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => { if (event.matches && !document.documentElement.classList.contains('motion-user-opt-in') && !tvDialog?.open) { previewRequested = false; tvVideo.pause(); } });
   document.querySelector('.motion-toggle')?.addEventListener('click', () => { if (document.documentElement.classList.contains('reduce-motion') && !tvDialog?.open) { previewRequested = false; tvVideo.pause(); } });
 }
 if (tvVideo && tvStage) {
