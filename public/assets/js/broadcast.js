@@ -13,6 +13,23 @@ let tvOpener = null;
 let radioPending = false;
 let radioRequest = 0;
 let hlsPlayer = null;
+let previewPaused = false;
+let previewRequested = false;
+let tvMediaRecoveries = 0;
+const heroPreview = document.querySelector('.cinematic-hero');
+const previewToggle = document.querySelector('[data-preview-toggle]');
+function updatePreviewUI() {
+  if (!heroPreview || !tvVideo) return;
+  const playing = !tvVideo.paused && tvVideo.readyState >= 2 && !tvDialog?.open;
+  tvVideo.setAttribute('aria-hidden', String(!tvDialog?.open));
+  heroPreview.classList.toggle('has-live-preview', playing);
+  const status = heroPreview.querySelector('[data-hero-status]');
+  status.textContent = tvStage?.classList.contains('is-unavailable') ? 'Sinal indisponível' : tvDialog?.open ? 'Assistindo à TV' : playing ? 'Ao vivo · prévia sem áudio' : tvVideo.readyState >= 2 ? 'Prévia pausada' : 'Conectando transmissão';
+  if (previewToggle) {
+    previewToggle.textContent = playing ? 'Pausar prévia' : 'Ativar prévia';
+    previewToggle.setAttribute('aria-pressed', String(playing));
+  }
+}
 function announceMedia(message) {
   if (mediaAnnouncement) mediaAnnouncement.textContent = message;
 }
@@ -69,14 +86,62 @@ function showTvUnavailable(message) {
   tvStage.querySelector('[data-tv-status]').textContent = 'Sinal indisponível';
   tvStage.querySelector('[data-tv-message]').textContent = message;
   if (tvVideo) { tvVideo.pause(); tvVideo.hidden = true; }
+  updatePreviewUI();
 }
 function tryTvPreview() {
-  if (!tvVideo || !tvStage || !tvStage.dataset.source || tvDialog?.open || (radioAudio && !radioAudio.paused)) return;
+  if (!tvVideo || !tvStage || !tvStage.dataset.source || tvDialog?.open || previewPaused || document.hidden || (radioAudio && !radioAudio.paused)) return;
   tvVideo.muted = true;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+  if (!previewRequested && (document.documentElement.classList.contains('reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData)) { updatePreviewUI(); return; }
   tvVideo.play().catch(() => {
-    tvStage.querySelector('[data-tv-caption]').textContent = 'Clique em Ampliar para assistir';
+    tvStage.querySelector('[data-tv-caption]').textContent = 'Use o play para assistir';
   });
+}
+function connectTv(retry = false) {
+  const source = tvStage?.dataset.source;
+  if (!tvVideo || !source) return;
+  if (retry) {
+    if (hlsPlayer) { hlsPlayer.destroy(); hlsPlayer = null; }
+    tvMediaRecoveries = 0;
+    tvStage.classList.remove('is-unavailable');
+    tvVideo.hidden = false;
+    tvStage.querySelector('[data-tv-status]').textContent = 'Conectando transmissão';
+    tvStage.querySelector('[data-tv-message]').textContent = 'Conectando à Fonte TV…';
+  }
+    if (/\.m3u8(?:\?|$)/i.test(source) && !tvVideo.canPlayType('application/vnd.apple.mpegurl')) {
+      if (window.Hls && Hls.isSupported()) {
+        hlsPlayer = new Hls({ enableWorker: true, maxBufferLength: 20 });
+        hlsPlayer.loadSource(source);
+        hlsPlayer.attachMedia(tvVideo);
+        hlsPlayer.on(Hls.Events.MANIFEST_PARSED, tryTvPreview);
+        hlsPlayer.on(Hls.Events.ERROR, (_event, data) => {
+          if (!data.fatal) return;
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR && tvMediaRecoveries++ < 1) { hlsPlayer.recoverMediaError(); return; }
+          showTvUnavailable('A transmissão está temporariamente indisponível. Você pode tentar novamente pelo play.');
+          hlsPlayer.destroy(); hlsPlayer = null;
+        });
+      } else showTvUnavailable('Este navegador não suporta o formato da transmissão.');
+    } else {
+      tvVideo.src = source;
+      tvVideo.addEventListener('loadedmetadata', tryTvPreview, { once: true });
+    }
+  updatePreviewUI();
+}
+if (previewToggle && tvVideo && tvStage?.dataset.source) {
+  previewToggle.hidden = false;
+  previewToggle.addEventListener('click', () => {
+    if (!tvVideo.paused) { previewPaused = true; tvVideo.pause(); }
+    else {
+      previewPaused = false; previewRequested = true;
+      if (radioAudio) { radioRequest++; radioPending = false; radioAudio.pause(); updateRadio(); }
+      if (tvStage.classList.contains('is-unavailable')) connectTv(true);
+      tryTvPreview();
+    }
+    updatePreviewUI();
+  });
+  ['playing', 'pause', 'loadeddata', 'waiting', 'error'].forEach((event) => tvVideo.addEventListener(event, updatePreviewUI));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !tvDialog?.open) tvVideo.pause(); else if (!document.hidden) tryTvPreview(); });
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => { if (event.matches && !tvDialog?.open) { previewRequested = false; tvVideo.pause(); } });
+  document.querySelector('.motion-toggle')?.addEventListener('click', () => { if (document.documentElement.classList.contains('reduce-motion') && !tvDialog?.open) { previewRequested = false; tvVideo.pause(); } });
 }
 if (tvVideo && tvStage) {
   const source = tvStage.dataset.source;
@@ -88,20 +153,7 @@ if (tvVideo && tvStage) {
       tvStage.querySelector('.tv-idle').hidden = true;
       tvStage.querySelector('[data-tv-status]').textContent = 'Sinal conectado';
     });
-    if (/\.m3u8(?:\?|$)/i.test(source) && !tvVideo.canPlayType('application/vnd.apple.mpegurl')) {
-      if (window.Hls && Hls.isSupported()) {
-        hlsPlayer = new Hls({ enableWorker: true, maxBufferLength: 20 });
-        hlsPlayer.loadSource(source);
-        hlsPlayer.attachMedia(tvVideo);
-        hlsPlayer.on(Hls.Events.MANIFEST_PARSED, tryTvPreview);
-        hlsPlayer.on(Hls.Events.ERROR, (_event, data) => {
-          if (data.fatal) { showTvUnavailable('A transmissão está temporariamente indisponível.'); hlsPlayer.destroy(); hlsPlayer = null; }
-        });
-      } else showTvUnavailable('Este navegador não suporta o formato da transmissão.');
-    } else {
-      tvVideo.src = source;
-      tvVideo.addEventListener('loadedmetadata', tryTvPreview, { once: true });
-    }
+    connectTv();
     tvVideo.addEventListener('play', () => {
       if (!tvVideo.muted && radioAudio) { radioRequest++; radioPending = false; radioAudio.pause(); updateRadio(); }
     });
@@ -120,8 +172,11 @@ if (tvDialog && tvStage && tvHomeDock && tvDialogDock && typeof tvDialog.showMod
       if (radioAudio) { radioRequest++; radioPending = false; radioAudio.pause(); updateRadio(); }
       tvDialogDock.append(tvStage);
       tvDialog.showModal();
-      if (tvVideo && tvStage.dataset.source && !tvStage.classList.contains('is-unavailable')) {
+      updatePreviewUI();
+      if (tvVideo && tvStage.dataset.source) {
+        if (tvStage.classList.contains('is-unavailable')) connectTv(true);
         tvVideo.controls = true;
+        tvVideo.removeAttribute('tabindex');
         tvVideo.muted = false;
         tvVideo.play().catch(() => announceMedia('Use o controle de reprodução para iniciar a TV.'));
       }
@@ -130,9 +185,10 @@ if (tvDialog && tvStage && tvHomeDock && tvDialogDock && typeof tvDialog.showMod
   tvDialog.querySelector('[data-close-tv]').addEventListener('click', () => tvDialog.close());
   tvDialog.addEventListener('click', (event) => { if (event.target === tvDialog) tvDialog.close(); });
   tvDialog.addEventListener('close', () => {
-    if (tvVideo) { tvVideo.controls = false; tvVideo.muted = true; tvVideo.pause(); }
+    if (tvVideo) { tvVideo.controls = false; tvVideo.setAttribute('tabindex', '-1'); tvVideo.muted = true; tvVideo.pause(); }
     tvHomeDock.append(tvStage);
     if (!tvHomeDock.hidden) tryTvPreview();
+    updatePreviewUI();
     if (tvOpener) tvOpener.focus({ preventScroll: true });
   });
 }

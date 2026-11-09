@@ -15,10 +15,14 @@ $today = (int) (new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <?php require __DIR__ . '/../partials/header.php'; ?>
 <main id="conteudo">
-  <section class="broadcast-hero" id="ao-vivo" aria-labelledby="hero-title"><div class="container broadcast-hero-layout">
-    <div class="broadcast-copy"><p class="eyebrow"><span class="line-mark" aria-hidden="true"></span> NOSSA REDE. A SUA COMPANHIA.</p><h1 id="hero-title">Bem-vindo à<br><em>Rede Fonte.</em></h1><p>Rádio, TV e internet.<br><strong>24 horas por dia.</strong></p><a class="button light" href="#programacao">Explorar programação <span aria-hidden="true">↓</span></a></div>
+  <section class="broadcast-hero cinematic-hero" id="ao-vivo" aria-labelledby="hero-title">
     <div class="hero-player-dock" id="tv-home-dock"><?php require __DIR__ . '/../partials/player.php'; ?></div>
-  </div><div class="container broadcast-hero-foot"><span>FONTE TV <span aria-hidden="true">/</span> INFORMAÇÃO, EDUCAÇÃO E FÉ</span><a href="https://fontefm.com/" target="_blank" rel="noopener noreferrer">Conheça a Fonte FM <span aria-hidden="true">↗</span></a></div></section>
+    <div class="container cinematic-topline"><span class="hero-live-status"><span class="hero-signal-dot" aria-hidden="true"></span> FONTE TV <span aria-hidden="true">/</span> <span data-hero-status><?= $hasTvSource ? 'Conectando transmissão' : 'Sinal indisponível' ?></span></span><button class="preview-toggle" type="button" data-preview-toggle aria-pressed="false" hidden>Ativar prévia</button></div>
+    <div class="container broadcast-hero-layout">
+      <div class="broadcast-copy"><p class="eyebrow"><span class="line-mark" aria-hidden="true"></span> NOSSA REDE. A SUA COMPANHIA.</p><h1 id="hero-title">Bem-vindo à<br><em>Rede Fonte.</em></h1><p>Rádio, TV e internet.<br><strong>24 horas por dia.</strong></p><div class="cinematic-actions"><a class="button light" href="#programacao">Explorar programação <span aria-hidden="true">↓</span></a><button class="hero-watch" type="button" data-open-tv aria-haspopup="dialog" hidden><span class="hero-play-icon" aria-hidden="true">▶</span><span>Assistir ao vivo<small>Fonte TV</small></span></button></div></div>
+    </div>
+    <div class="container broadcast-hero-foot"><span>FONTE TV <span aria-hidden="true">/</span> INFORMAÇÃO, EDUCAÇÃO E FÉ</span><a href="https://fontefm.com/" target="_blank" rel="noopener noreferrer">Conheça a Fonte FM <span aria-hidden="true">↗</span></a></div>
+  </section>
 
   <?php require __DIR__ . '/../partials/program-banner.php'; ?>
 

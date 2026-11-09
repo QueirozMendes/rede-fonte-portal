@@ -74,3 +74,7 @@ Detalhes dos programas também na página Fonte TV; símbolo da marca animado co
 ## Banners automáticos
 
 Vitrine com troca a cada oito segundos, controles e pausa; com grade válida, dá prioridade ao programa no ar. Grade sincronizada por API de leitura, sem recarregar a página, com relógio do servidor e troca nos limites de horário. Ver `docs/automacao-programacao.md`. Testar com `node tests/programming.js`.
+
+## Abertura cinematográfica
+
+A home usa a TV ao vivo como fundo silencioso com overlay, mantendo os textos e Explorar programação. Play discreto abre o mesmo vídeo com som; controle de pausa da prévia e respeito a movimento reduzido. Detalhes em `docs/abertura-cinematografica.md`.

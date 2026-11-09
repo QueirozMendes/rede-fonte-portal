@@ -334,3 +334,47 @@ html.reduce-motion .banner-enter * { animation: none !important; }
 .broadcast-cover { min-height: 0; aspect-ratio: 3 / 2; gap: 12px; padding: 18px; }
 .broadcast-cover > strong { font-size: 24px; }
 .broadcast-cover.has-official-cover { padding: 0; }
+
+/* Abertura cinematográfica: o mesmo vídeo passa do fundo para o diálogo. */
+.cinematic-hero { position: relative; isolation: isolate; background: radial-gradient(ellipse at 75% 35%, #1a5360, #051c2e 75%); }
+.cinematic-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #031727f5 0%, #041c2de6 24%, #041c2da8 51%, #041c2d24 80%), linear-gradient(0deg, #041b2ef5, transparent 45%, #041b2e4d); }
+.cinematic-hero > .hero-player-dock { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cinematic-hero > .hero-player-dock .tv-stage { height: 100%; width: 100%; min-height: 0; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.cinematic-hero > .hero-player-dock .tv-stage::before, .cinematic-hero > .hero-player-dock .tv-stage-top, .cinematic-hero > .hero-player-dock .tv-stage-bottom, .cinematic-hero > .hero-player-dock .tv-idle { display: none; }
+.cinematic-hero > .hero-player-dock video { object-fit: cover; object-position: center 42%; background: transparent; }
+.cinematic-hero .broadcast-hero-layout { position: relative; z-index: 2; display: flex; align-items: center; min-height: 640px; padding-block: 115px 85px; }
+.cinematic-hero .broadcast-copy { max-width: 680px; }
+.cinematic-hero .broadcast-copy h1 { font-size: clamp(50px, 5.5vw, 82px); letter-spacing: -3.5px; text-shadow: 0 4px 30px #00101e50; }
+.cinematic-hero .broadcast-copy > p:not(.eyebrow) { font-size: 21px; color: #d0dfe7; text-shadow: 0 2px 12px #00101e80; }
+.cinematic-actions { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-top: 36px; }
+.hero-watch { display: inline-flex; align-items: center; gap: 13px; background: transparent; border: 0; color: white; padding: 0; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.hero-watch small { display: block; color: #b6cdd7; font-size: 10px; margin-top: 5px; }
+.hero-play-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #b6ded485; border-radius: 50%; background: #0c2d3c65; font-size: 11px; padding-left: 2px; transition: background .2s, border-color .2s; }
+.hero-watch:hover .hero-play-icon { background: #83e0d133; border-color: #83e0d1; }
+.cinematic-topline { position: absolute; z-index: 3; top: 27px; left: 0; right: 0; display: flex; gap: 20px; align-items: center; justify-content: space-between; }
+.hero-live-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 9px; letter-spacing: .6px; color: #c6dce3; }
+.hero-signal-dot { display: block; width: 6px; height: 6px; border-radius: 50%; background: #94acb7; }
+.has-live-preview .hero-signal-dot { background: #83e0d1; box-shadow: 0 0 12px #83e0d155; }
+.preview-toggle { color: #d8e9ed; border: 1px solid #b2ccd04a; background: #06233555; border-radius: 30px; padding: 8px 13px; font: inherit; font-size: 9px; cursor: pointer; }
+.cinematic-hero .broadcast-hero-foot { position: relative; z-index: 2; color: #b8d0da; }
+#tv-dialog-dock .tv-stage { min-height: 0; }
+@media(max-width: 800px) {
+ .cinematic-hero .broadcast-hero-layout { min-height: 600px; padding-block: 110px 70px; }
+ .cinematic-hero::before { background: linear-gradient(90deg, #031727e6, #03172780), linear-gradient(0deg, #041b2ef5, #041b2e22 65%); }
+ .cinematic-hero .broadcast-copy h1 { font-size: clamp(48px, 8vw, 68px); }
+}
+@media(max-width: 600px) {
+ .cinematic-topline { top: 24px; gap: 12px; align-items: flex-start; }
+ .hero-live-status { max-width: 195px; font-size: 7px; gap: 7px; letter-spacing: .2px; }
+ .hero-live-status > [data-hero-status] { flex-basis: 100%; padding-left: 13px; font-size: 8px; }
+ .preview-toggle { padding: 7px 10px; font-size: 8px; white-space: nowrap; }
+ .cinematic-hero .broadcast-hero-layout { min-height: 590px; padding-block: 115px 55px; }
+ .cinematic-hero .broadcast-copy h1 { font-size: 50px; letter-spacing: -2.5px; }
+ .cinematic-hero .broadcast-copy > p:not(.eyebrow) { font-size: 18px; }
+ .cinematic-actions { gap: 23px; margin-top: 30px; }
+ .cinematic-actions .button { padding: 14px 18px; font-size: 10px; }
+ .hero-watch { font-size: 10px; gap: 10px; }
+ .hero-play-icon { width: 36px; height: 36px; }
+ .hero-watch small { font-size: 8px; }
+}
+@media(max-width: 360px) { .cinematic-hero .broadcast-copy h1 { font-size: 43px; } .cinematic-actions { gap: 22px; } }

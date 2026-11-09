@@ -18,3 +18,7 @@ A apresentação visual funciona sem servidor. Áudio, transmissão, notícias c
 ## Banners de programação
 
 A vitrine alterna os programas a cada oito segundos, com controles e pausa. Com movimento reduzido, a troca é manual. Quando houver grade válida, o banner acompanha o programa no ar; até lá, é identificado como vitrine. A sincronização da grade pelo servidor é exclusiva da versão PHP.
+
+## Abertura com TV ao fundo
+
+A transmissão ao vivo aparece no fundo da abertura, sem áudio, com camada escura para leitura. O play ao lado de Explorar programação abre a TV com som. Se houver preferência por movimento reduzido, clicar em Ativar prévia para iniciar o fundo. Pausar prévia interrompe o movimento. A reprodução exige internet e sinal disponível.
