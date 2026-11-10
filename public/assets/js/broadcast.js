@@ -14,7 +14,6 @@ let radioPending = false;
 let radioRequest = 0;
 let hlsPlayer = null;
 let previewPaused = false;
-let previewRequested = false;
 let tvMediaRecoveries = 0;
 const heroPreview = document.querySelector('.cinematic-hero');
 const previewToggle = document.querySelector('[data-preview-toggle]');
@@ -26,7 +25,10 @@ function updatePreviewUI() {
   const status = heroPreview.querySelector('[data-hero-status]');
   status.textContent = tvStage?.classList.contains('is-unavailable') ? 'Sinal indisponível' : tvDialog?.open ? 'Assistindo à TV' : playing ? 'Ao vivo · prévia sem áudio' : tvVideo.readyState >= 2 ? 'Prévia pausada' : 'Conectando transmissão';
   if (previewToggle) {
-    previewToggle.textContent = playing ? 'Pausar prévia' : 'Ativar prévia';
+    const unavailable = tvStage?.classList.contains('is-unavailable');
+    const canResume = previewPaused || tvVideo.readyState >= 2;
+    previewToggle.textContent = playing ? 'Pausar vídeo' : unavailable ? 'Tentar novamente' : canResume ? 'Retomar vídeo' : 'Conectando…';
+    previewToggle.disabled = !playing && !unavailable && !canResume;
     previewToggle.setAttribute('aria-pressed', String(playing));
   }
 }
@@ -91,9 +93,11 @@ function showTvUnavailable(message) {
 function tryTvPreview() {
   if (!tvVideo || !tvStage || !tvStage.dataset.source || tvDialog?.open || previewPaused || document.hidden || (radioAudio && !radioAudio.paused)) return;
   tvVideo.muted = true;
-  if (!previewRequested && (document.documentElement.classList.contains('reduce-motion') || (window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-user-opt-in')) || navigator.connection?.saveData)) { updatePreviewUI(); return; }
-  tvVideo.play().catch(() => {
+  tvVideo.play().catch((error) => {
+    if (error.name === 'AbortError') return;
+    previewPaused = true;
     tvStage.querySelector('[data-tv-caption]').textContent = 'Use o play para assistir';
+    updatePreviewUI();
   });
 }
 function connectTv(retry = false) {
@@ -131,7 +135,7 @@ if (previewToggle && tvVideo && tvStage?.dataset.source) {
   previewToggle.addEventListener('click', () => {
     if (!tvVideo.paused) { previewPaused = true; tvVideo.pause(); }
     else {
-      previewPaused = false; previewRequested = true;
+      previewPaused = false;
       if (radioAudio) { radioRequest++; radioPending = false; radioAudio.pause(); updateRadio(); }
       if (tvStage.classList.contains('is-unavailable')) connectTv(true);
       tryTvPreview();
@@ -140,8 +144,6 @@ if (previewToggle && tvVideo && tvStage?.dataset.source) {
   });
   ['playing', 'pause', 'loadeddata', 'waiting', 'error'].forEach((event) => tvVideo.addEventListener(event, updatePreviewUI));
   document.addEventListener('visibilitychange', () => { if (document.hidden && !tvDialog?.open) tvVideo.pause(); else if (!document.hidden) tryTvPreview(); });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => { if (event.matches && !document.documentElement.classList.contains('motion-user-opt-in') && !tvDialog?.open) { previewRequested = false; tvVideo.pause(); } });
-  document.querySelector('.motion-toggle')?.addEventListener('click', () => { if (document.documentElement.classList.contains('reduce-motion') && !tvDialog?.open) { previewRequested = false; tvVideo.pause(); } });
 }
 if (tvVideo && tvStage) {
   const source = tvStage.dataset.source;
