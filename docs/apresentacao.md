@@ -21,7 +21,7 @@ A vitrine alterna os programas a cada oito segundos, com controles e pausa. Com 
 
 ## Abertura com TV ao fundo
 
-A transmissão ao vivo aparece no fundo da abertura, sem áudio, com camada escura para leitura. O play ao lado de Explorar programação abre a TV com som. Se houver preferência por movimento reduzido, clicar em Ativar prévia para iniciar o fundo. Pausar prévia interrompe o movimento. A reprodução exige internet e sinal disponível.
+A transmissão ao vivo inicia automaticamente no fundo da abertura, sem áudio, com camada escura para leitura. O play ao lado de Explorar programação abre a TV com som. Pausar vídeo e Retomar vídeo controlam o fundo, independentemente dos efeitos visuais. Se o navegador bloquear a reprodução automática, use Retomar vídeo. A reprodução exige internet e sinal disponível; Tentar novamente permite reconectar em caso de indisponibilidade.
 
 ## Efeitos de apresentação
 
