@@ -19,7 +19,7 @@ Foram aplicados 42 arquivos de 21 programas: versão de card em 720 × 480 e ver
 | Vida e Você | [Card](https://drive.google.com/file/d/1I6LyVONLTt0Jh3SjiT5Rcb8FdfHZelRL/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1lg7PDH67Pfmf-Og-DJ_zOz09xdMshwmh/view?usp=drivesdk) |
 | Profetizando Vidas | [Card](https://drive.google.com/file/d/1XtNgp_7mHMXkmTmmi88KHTLgdxlv3jFK/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1aHsTgLpUxY807-XrOA8F2n4oWzM4hS35/view?usp=drivesdk) |
 | De Tudo um Pouco | [Card](https://drive.google.com/file/d/18AJOO_MP2iXQalp2n_EPZIjtIdi_JE88/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1guPcgSKS5oXvhCU20oo8cqczVzhJGEpJ/view?usp=drivesdk) |
-| Palavra de Vida | [Card](https://drive.google.com/file/d/15g9OMWI77wmjPVFxxs3ENp4S58dp6GRv/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1SzVj8IRLXpK8vKuhGGBovykAcABu_sNg/view?usp=drivesdk) |
+| Palavra de Vida | [Card](https://drive.google.com/file/d/1A7Bb8lCYhW5xJdu8hflwWm1l4QKTLKhB/view) | [Banner](https://drive.google.com/file/d/1r_W_hpgaad9KLofyWGtHxN0e0nxg1smA/view) |
 | Hora da Saúde | [Card](https://drive.google.com/file/d/1NwQQ3yGmxazgqdSY2JeZJXIghliF1CrV/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1uYwLs-Tm1UYHp76YNvd3COZQPCa8lv0f/view?usp=drivesdk) |
 | Cine Fonte | [Card](https://drive.google.com/file/d/1N3wD-LDJ1_DRSQSNkcf4vCrxWANj5j5k/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/12EenYIesxthP4dkNZAaxzax4ff_axOM9/view?usp=drivesdk) |
 | Tudo Junto & Misturado | [Card](https://drive.google.com/file/d/1p1duZJbSANruzJVuuT_guf8SdF-0b-S3/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/193yC55BNWiC3S9EY7u1SYkKV6IOTvgZr/view?usp=drivesdk) |

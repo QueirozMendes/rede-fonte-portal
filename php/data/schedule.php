@@ -4,7 +4,7 @@ declare(strict_types=1);
 return [
     'timezone' => 'America/Sao_Paulo',
     'recurring' => true,
-    'additional_titles' => ['Agro Nossa Terra', 'Cine Fonte', 'Contagem Regressiva', 'De Tudo um Pouco', 'De bem com a vida', 'Fonte Esporte', 'Fonte da Vida Brasília', 'Fé e Oração', 'Goiás de Norte a Sul', 'Gospel Show', 'Hora Extra', 'Hora da Saúde', 'Identidade.com', 'Manancial de Vida', 'Momento de Fé', 'Motivacional + Clips', 'Negócios com Propósito', 'Negócios com Propósitos', 'Palavra de Esperança', 'Placar Esportivo', 'Podk', 'Profetizando Vidas', 'Reservado', 'RFN Agro', 'Série The Bible', 'TIT Cast', 'Tio Uli', 'Tudo Junto & Misturado', 'Universo Politheia', 'Vida e Você', 'Viola na Fonte'],
+    'additional_titles' => ['Agro Nossa Terra', 'Cine Fonte', 'Contagem Regressiva', 'De Tudo um Pouco', 'De bem com a vida', 'Fonte Esporte', 'Fonte da Vida Brasília', 'Fé e Oração', 'Goiás de Norte a Sul', 'Gospel Show', 'Hora Extra', 'Hora da Saúde', 'Identidade.com', 'Manancial de Vida', 'Momento de Fé', 'Motivacional + Clips', 'Negócios com Propósito', 'Negócios com Propósitos', 'Placar Esportivo', 'Podk', 'Profetizando Vidas', 'Reservado', 'RFN Agro', 'Série The Bible', 'TIT Cast', 'Tio Uli', 'Tudo Junto & Misturado', 'Universo Politheia', 'Vida e Você', 'Viola na Fonte'],
     'valid_from' => '2026-09-14',
     'valid_until' => '2099-12-31',
     'days' => [
@@ -38,7 +38,7 @@ return [
         ],
         2 => [
             ['program' => 'Momento de Fé', 'start' => '00:00', 'end' => '01:00'],
-            ['program' => 'Palavra de Esperança', 'start' => '01:00', 'end' => '02:00'],
+            ['program' => 'Palavra de Vida', 'start' => '01:00', 'end' => '02:00'],
             ['program' => 'Vida e Você', 'start' => '02:00', 'end' => '05:00'],
             ['program' => 'Motivacional + Clips', 'start' => '05:00', 'end' => '07:00'],
             ['program' => 'Reservado', 'start' => '07:00', 'end' => '07:30'],
@@ -65,7 +65,7 @@ return [
         ],
         3 => [
             ['program' => 'Momento de Fé', 'start' => '00:00', 'end' => '01:00'],
-            ['program' => 'Palavra de Esperança', 'start' => '01:00', 'end' => '02:00'],
+            ['program' => 'Palavra de Vida', 'start' => '01:00', 'end' => '02:00'],
             ['program' => 'Motivacional + Clips', 'start' => '02:00', 'end' => '03:00'],
             ['program' => 'De bem com a vida', 'start' => '03:00', 'end' => '03:30'],
             ['program' => 'Motivacional + Clips', 'start' => '03:30', 'end' => '06:30'],
@@ -93,7 +93,7 @@ return [
         ],
         4 => [
             ['program' => 'Momento de Fé', 'start' => '00:00', 'end' => '01:00'],
-            ['program' => 'Palavra de Esperança', 'start' => '01:00', 'end' => '02:00'],
+            ['program' => 'Palavra de Vida', 'start' => '01:00', 'end' => '02:00'],
             ['program' => 'Motivacional + Clips', 'start' => '02:00', 'end' => '03:00'],
             ['program' => 'De bem com a vida', 'start' => '03:00', 'end' => '03:30'],
             ['program' => 'Motivacional + Clips', 'start' => '03:30', 'end' => '07:00'],
@@ -124,7 +124,7 @@ return [
         ],
         5 => [
             ['program' => 'Momento de Fé', 'start' => '00:00', 'end' => '01:00'],
-            ['program' => 'Palavra de Esperança', 'start' => '01:00', 'end' => '02:00'],
+            ['program' => 'Palavra de Vida', 'start' => '01:00', 'end' => '02:00'],
             ['program' => 'Motivacional + Clips', 'start' => '02:00', 'end' => '03:00'],
             ['program' => 'De bem com a vida', 'start' => '03:00', 'end' => '03:30'],
             ['program' => 'Motivacional + Clips', 'start' => '03:30', 'end' => '06:30'],
@@ -157,7 +157,7 @@ return [
         ],
         6 => [
             ['program' => 'Momento de Fé', 'start' => '00:00', 'end' => '01:00'],
-            ['program' => 'Palavra de Esperança', 'start' => '01:00', 'end' => '02:00'],
+            ['program' => 'Palavra de Vida', 'start' => '01:00', 'end' => '02:00'],
             ['program' => 'Motivacional + Clips', 'start' => '02:00', 'end' => '03:00'],
             ['program' => 'De bem com a vida', 'start' => '03:00', 'end' => '03:30'],
             ['program' => 'Motivacional + Clips', 'start' => '03:30', 'end' => '06:30'],

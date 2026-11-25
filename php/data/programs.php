@@ -17,7 +17,7 @@ return [
     11 => ['image' => 'assets/images/programs/programa-12-drive.webp', 'banner_image' => 'assets/images/programs/programa-12-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     12 => ['image' => 'assets/images/programs/programa-13-drive.webp', 'banner_image' => 'assets/images/programs/programa-13-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     13 => ['image' => 'assets/images/programs/programa-14.webp', 'synopsis' => '', 'presenter' => ''],
-    14 => ['image' => 'assets/images/programs/programa-15-drive.webp', 'banner_image' => 'assets/images/programs/programa-15-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
+    14 => ['image' => 'assets/images/programs/palavra-de-vida.jpg', 'banner_image' => 'assets/images/programs/palavra-de-vida-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     15 => ['image' => 'assets/images/programs/programa-16-drive.webp', 'banner_image' => 'assets/images/programs/programa-16-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     16 => ['image' => 'assets/images/programs/programa-17-drive.webp', 'banner_image' => 'assets/images/programs/programa-17-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     17 => ['image' => 'assets/images/programs/programa-18-drive.webp', 'banner_image' => 'assets/images/programs/programa-18-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
