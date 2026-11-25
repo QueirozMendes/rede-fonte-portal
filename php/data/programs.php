@@ -28,4 +28,5 @@ return [
     22 => ['image' => 'assets/images/programs/programa-23-drive.webp', 'banner_image' => 'assets/images/programs/programa-23-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     23 => ['image' => 'assets/images/programs/fonte-noticias.jpg', 'width' => 1280, 'height' => 711, 'synopsis' => '', 'presenter' => ''],
     24 => ['image' => 'assets/images/programs/programa-25-drive.webp', 'banner_image' => 'assets/images/programs/programa-25-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
+    25 => ['image' => 'assets/images/programs/jornal-da-fonte.jpg', 'banner_image' => 'assets/images/programs/jornal-da-fonte-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
 ];

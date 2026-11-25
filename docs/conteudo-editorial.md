@@ -34,6 +34,8 @@ Em 25/11/2026, a arte enviada pelo cliente com a marca **Fonte Notícias** foi a
 
 O programa exibido como **Fábio e Você** reutiliza o card e o banner do Drive, que trazem o nome “Fábio Sousa com Você” na arte.
 
+O **Jornal da Fonte**, que já integrava a grade, passou a integrar também o catálogo com [capa e banner fornecidos pelo cliente](https://drive.google.com/drive/folders/1-UhxoOFK_jkBAUT3hm2XM8dPHuX2A3r4). O catálogo passa a ter 26 títulos, com 25 capas oficiais.
+
 ## Organização e uso
 
 Arquivos em `public/assets/images/programs/`, com sufixos `-drive.webp` (card) e `-banner-drive.webp` (banner). As versões antigas substituídas foram removidas do projeto; as duas capas legadas ainda usadas permanecem. Originais e manifestos de conferência ficam fora do repositório.
