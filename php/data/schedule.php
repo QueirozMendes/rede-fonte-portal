@@ -4,7 +4,7 @@ declare(strict_types=1);
 return [
     'timezone' => 'America/Sao_Paulo',
     'recurring' => true,
-    'additional_titles' => ['Cine Fonte', 'Contagem Regressiva', 'De Tudo um Pouco', 'De bem com a vida', 'Fonte Esporte', 'Fonte da Vida Brasília', 'Fé e Oração', 'Gospel Show', 'Hora Extra', 'Hora da Saúde', 'Identidade.com', 'Manancial de Vida', 'Momento de Fé', 'Motivacional + Clips', 'Negócios com Propósito', 'Negócios com Propósitos', 'Placar Esportivo', 'Podk', 'Profetizando Vidas', 'Reservado', 'RFN Agro', 'TIT Cast', 'Tio Uli', 'Tudo Junto & Misturado', 'Universo Politheia', 'Vida e Você', 'Viola na Fonte'],
+    'additional_titles' => ['Cine Fonte', 'Contagem Regressiva', 'De Tudo um Pouco', 'De bem com a vida', 'Fonte Esporte', 'Fonte da Vida Brasília', 'Fé e Oração', 'Gospel Show', 'Hora Extra', 'Hora da Saúde', 'Identidade.com', 'Manancial de Vida', 'Momento de Fé', 'Motivacional + Clips', 'Placar Esportivo', 'Podk', 'Profetizando Vidas', 'Reservado', 'RFN Agro', 'TIT Cast', 'Tio Uli', 'Tudo Junto & Misturado', 'Universo Politheia', 'Vida e Você', 'Viola na Fonte'],
     'valid_from' => '2026-09-14',
     'valid_until' => '2099-12-31',
     'days' => [
@@ -194,7 +194,7 @@ return [
             ['program' => 'Culto ao vivo — Fonte da Vida', 'start' => '18:00', 'end' => '20:00'],
             ['program' => 'Goiás de Norte a Sul', 'start' => '20:00', 'end' => '20:30'],
             ['program' => 'Motivacional + Clips', 'start' => '20:30', 'end' => '21:00'],
-            ['program' => 'Negócios com Propósitos', 'start' => '21:00', 'end' => '22:00'],
+            ['program' => 'Negócios com Propósito', 'start' => '21:00', 'end' => '22:00'],
             ['program' => 'Identidade.com', 'start' => '22:00', 'end' => '23:00'],
             ['program' => 'Podk', 'start' => '23:00', 'end' => '00:00'],
         ],

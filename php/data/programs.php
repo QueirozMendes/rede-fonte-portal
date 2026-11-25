@@ -33,4 +33,5 @@ return [
     27 => ['image' => 'assets/images/programs/agro-nossa-terra.jpg', 'banner_image' => 'assets/images/programs/agro-nossa-terra-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     28 => ['image' => 'assets/images/programs/goias-de-norte-a-sul.jpg', 'banner_image' => 'assets/images/programs/goias-de-norte-a-sul-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     29 => ['image' => 'assets/images/programs/the-bible.jpg', 'banner_image' => 'assets/images/programs/the-bible-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
+    30 => ['image' => 'assets/images/programs/negocios-com-propositos.jpg', 'banner_image' => 'assets/images/programs/negocios-com-propositos-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
 ];
