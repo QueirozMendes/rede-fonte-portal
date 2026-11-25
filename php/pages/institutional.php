@@ -17,7 +17,7 @@ $intro = [
   <meta name="theme-color" content="#062b49">
   <meta name="description" content="<?= e(strip_tags($intro[2])) ?>">
   <title><?= e($pages[$page] ?? 'Página não encontrada | Rede Fonte') ?></title>
-  <link rel="icon" type="image/png" href="assets/images/brand/rede-fonte-logo.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/brand/rede-fonte-favicon.png">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/experience.css">
   <link rel="stylesheet" href="assets/css/broadcast.css"><link rel="stylesheet" href="assets/css/motion.css">
