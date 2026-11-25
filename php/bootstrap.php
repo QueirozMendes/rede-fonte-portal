@@ -30,6 +30,7 @@ function page_url(string $page = 'inicio', string $anchor = ''): string
 $pages = [
     'inicio' => 'Rede Fonte | Bem-vindo à nossa rede',
     'rede' => 'A Rede Fonte | Informação, inspiração e valores',
+    'grade' => 'Grade de programação | Rede Fonte',
     'tv' => 'Fonte TV | Informação, educação e fé',
     'anuncie' => 'Anuncie | Conecte sua marca à Fonte TV',
     'contato' => 'Contato | Converse com a Rede Fonte',

@@ -14,13 +14,14 @@ function schedule_events(array $schedule, array $catalog, DateTimeImmutable $now
         if (!$parsed || $parsed->format('Y-m-d') !== $date) return [];
     }
     if ($from > $until) return [];
+    $approvedTitles = array_merge($catalog, $schedule['additional_titles'] ?? []);
     $events = [];
     for ($offset = -1; $offset <= 7; $offset++) {
         $day = $now->setTime(0, 0)->modify(($offset >= 0 ? '+' : '') . $offset . ' days');
         $date = $day->format('Y-m-d');
         if ($date < $from || $date > $until) continue;
         foreach ($schedule['days'][(int) $day->format('N')] ?? [] as $entry) {
-            if (!in_array($entry['program'] ?? null, $catalog, true)) continue;
+            if (!in_array($entry['program'] ?? null, $approvedTitles, true)) continue;
             if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $entry['start'] ?? '') || !preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $entry['end'] ?? '')) continue;
             if ($entry['start'] === $entry['end']) continue;
             $start = new DateTimeImmutable($date . ' ' . $entry['start'], $zone);

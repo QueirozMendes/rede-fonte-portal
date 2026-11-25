@@ -7,7 +7,7 @@ $checks = [
     'Abertura da reunião' => str_contains($html, 'Bem-vindo à') && str_contains($html, '24 horas por dia'),
     'Rádio autorizada sem autoplay sonoro' => str_contains($html, 'id="radio-audio" preload="none"') && !preg_match('/<audio[^>]*autoplay/', $html),
     'Uma única TV' => substr_count($html, 'id="tv-video"') === 1,
-    'Sete dias disponíveis' => substr_count($html, 'data-day=') === 7,
+    'Grade fora da home' => !str_contains($html, 'id="schedule-entries"'),
     'Catálogo único com 25 programas' => substr_count($html, 'data-program-open=') === 25,
     'Institucional no final' => strpos($html, 'id="institucional"') > strpos($html, 'id="noticias"'),
     'Blocos duplicados removidos' => !str_contains($html, 'id="destaques"') && !str_contains($html, 'class="quick-strip"') && !str_contains($html, 'beliefs-ribbon'),
@@ -15,11 +15,12 @@ $checks = [
     'Sem metadados de demonstração na abertura' => !str_contains($html, 'NOVA EXPERIÊNCIA DIGITAL') && !str_contains($html, 'TV & INSTITUCIONAL'),
 ];
 $renderedPages = ['inicio' => $html];
-foreach (['rede', 'tv', 'anuncie', 'contato'] as $route) {
+foreach (['rede', 'tv', 'grade', 'anuncie', 'contato'] as $route) {
     $_GET['pagina'] = $route;
     ob_start(); require dirname(__DIR__) . '/public/index.php'; $renderedPages[$route] = ob_get_clean();
     $checks['Página ' . $route . ' renderiza'] = str_contains($renderedPages[$route], '<main id="conteudo">');
 }
+$checks['Sete dias na grade'] = substr_count($renderedPages['grade'], 'data-day=') === 7;
 $checks['Assets, IDs e links entre páginas'] = true;
 foreach ($renderedPages as $name => $rendered) {
     preg_match_all('/\bid="([^"]+)"/', $rendered, $ids);
@@ -36,7 +37,7 @@ foreach ($renderedPages as $name => $rendered) {
 $checks['Capas oficiais e fallback identificados'] = substr_count($html, 'class="broadcast-cover cover-') === 25 && substr_count($html, 'has-official-cover') === 23 && str_contains($html, 'ARTE PROVISÓRIA');
 $checks['História preparada sem inventar fatos'] = str_contains($renderedPages['rede'], 'id="historia"') && str_contains($renderedPages['rede'], 'Conteúdo histórico em atualização.');
 $checks['Página TV abre detalhes de todos os programas'] = substr_count($renderedPages['tv'], 'data-program-open=') === 25;
-$checks['Banner de vitrine sem horário inventado'] = str_contains($html, 'data-program-banner') && str_contains($html, 'CONHEÇA NOSSOS PROGRAMAS') && !str_contains($html, 'NA PROGRAMAÇÃO AGORA');
+$checks['Banner de vitrine sem horário inventado'] = str_contains($html, 'data-program-banner') && ($onAir['current'] ? str_contains($html, e($onAir['current']['program'])) : str_contains($html, 'CONHEÇA NOSSOS PROGRAMAS'));
 $checks['Comercial oficial preservado'] = str_contains($renderedPages['anuncie'], 'comercial@sistemafonte.com.br');
 $checks['Menu simplificado'] = !str_contains($html, 'institutional-menu') && str_contains($html, 'Rede Fonte News');
 $fixture = [['id' => 1, 'link' => 'https://redefontenews.com.br/teste/', 'title' => ['rendered' => '<b>Teste &amp; notícia</b>'], '_embedded' => ['wp:featuredmedia' => [['source_url' => 'https://evil.example/imagem.jpg']]]], ['link' => 'https://evil.example/', 'title' => ['rendered' => 'Fora da origem']]];

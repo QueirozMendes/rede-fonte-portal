@@ -9,6 +9,7 @@
       <a href="<?= e(page_url()) ?>" <?= $page === 'inicio' ? 'aria-current="page"' : '' ?>>Início</a>
       <a href="<?= e(page_url('rede')) ?>" <?= $page === 'rede' ? 'aria-current="page"' : '' ?>>A Rede Fonte</a>
       <a href="<?= e(page_url('tv')) ?>" <?= $page === 'tv' ? 'aria-current="page"' : '' ?>>Fonte TV</a>
+      <a href="<?= e(page_url('grade')) ?>" <?= $page === 'grade' ? 'aria-current="page"' : '' ?>>Programação</a>
       <a href="https://redefontenews.com.br/" target="_blank" rel="noopener noreferrer">Rede Fonte News <span aria-hidden="true">↗</span></a>
       <a href="<?= e(page_url('anuncie')) ?>" <?= $page === 'anuncie' ? 'aria-current="page"' : '' ?>>Anuncie</a>
       <a href="<?= e(page_url('contato')) ?>" <?= $page === 'contato' ? 'aria-current="page"' : '' ?>>Contato</a>

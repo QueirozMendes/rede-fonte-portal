@@ -18,7 +18,7 @@ function presentation_asset(string $file): string
 require_once $root . '/php/bootstrap.php';
 // A apresentação usa o snapshot local, para incorporar também as fotos sem depender do cache do servidor.
 $news = json_decode((string) file_get_contents($root . '/php/data/news-snapshot.json'), true);
-$exportPaths = ['inicio' => basename($argv[1]), 'rede' => 'rede.html', 'tv' => 'tv.html', 'anuncie' => 'anuncie.html', 'contato' => 'contato.html'];
+$exportPaths = ['inicio' => basename($argv[1]), 'rede' => 'rede.html', 'tv' => 'tv.html', 'grade' => 'grade.html', 'anuncie' => 'anuncie.html', 'contato' => 'contato.html'];
 foreach ($exportPaths as $pageKey => $filename) {
     $_GET['pagina'] = $pageKey;
     ob_start(); require $root . '/public/index.php'; $html = ob_get_clean();
