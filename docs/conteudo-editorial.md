@@ -26,11 +26,13 @@ Foram aplicados 42 arquivos de 21 programas: versão de card em 720 × 480 e ver
 | Contagem Regressiva | [Card](https://drive.google.com/file/d/17zoSnckEyXtHtu20bmF5KVgbGIOyhopW/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1MjIKIK37ncx901eCRitNLVF2G3FB0DEd/view?usp=drivesdk) |
 | Fonte Esporte | [Card](https://drive.google.com/file/d/1iaxuibRASyTTGCgEi7DHTQwp-BtQa5eZ/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1rmREKb3jevOwhetm8KnDHJy-MgGW_xKK/view?usp=drivesdk) |
 | TIT Cast | [Card](https://drive.google.com/file/d/17K1_Rfbcy7Ss6Ro4vgXQSgp981ZCsd0w/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1YHOF-5qk94gtsfhjaiqstlxRCUs2F3Pd/view?usp=drivesdk) |
-| Fábio Sousa Com Você | [Card](https://drive.google.com/file/d/1FupapkHqbzYLn9gn13guv_ZbFDO1lRhL/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1X-vw-bhwdhOE2IOgBQOx6CD0LKDr-2ZK/view?usp=drivesdk) |
+| Fábio e Você | [Card](https://drive.google.com/file/d/1FupapkHqbzYLn9gn13guv_ZbFDO1lRhL/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1X-vw-bhwdhOE2IOgBQOx6CD0LKDr-2ZK/view?usp=drivesdk) |
 | Fé e Oração | [Card](https://drive.google.com/file/d/1Bb_MVM4TIH0hXsKNCQ7RHqJR_8LpqTE1/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1g_0rkKdqjdqqFwXtPHm4Y1_W8gLQ9XSX/view?usp=drivesdk) |
 | Identidade.com | [Card](https://drive.google.com/file/d/16ZMBfdAzstlarLMDt1dlCZN071_jkfjW/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1GYYxrRh0FZusuJ8qE6BqpYlbq-8YqAgH/view?usp=drivesdk) |
 
 Em 25/11/2026, a arte enviada pelo cliente com a marca **Fonte Notícias** foi aplicada ao card, aos detalhes e à vitrine. O catálogo passou a ter 24 capas oficiais.
+
+O programa exibido como **Fábio e Você** reutiliza o card e o banner do Drive, que trazem o nome “Fábio Sousa com Você” na arte.
 
 ## Organização e uso
 
