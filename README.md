@@ -59,7 +59,7 @@ Validar também PHP com `php -l`. O workflow executa essas verificações e a ex
 
 ## Pendências oficiais
 
-- Grade aprovada com horários e validade, duas capas restantes, sinopses e apresentadores. Já há 23 capas oficiais verificadas; ver `docs/conteudo-editorial.md`.
+- Capa de TOP 10 – Musical, sinopses e apresentadores. Já há 24 capas oficiais; ver `docs/conteudo-editorial.md`.
 - WhatsApp comercial aprovado para a Rede Fonte: definir `COMMERCIAL_WHATSAPP` com DDI e DDD. Sem ele, o CTA mantém a página de anúncio com telefone e e-mail oficiais. O WhatsApp da rádio não é presumido como comercial da TV.
 - Texto histórico e fotos oficiais mencionados na reunião. A página da TV agora usa o banner oficial. O espaço da história já tem a composição lateral solicitada; os campos permanecem sem conteúdo inventado.
 

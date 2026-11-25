@@ -30,6 +30,8 @@ Foram aplicados 42 arquivos de 21 programas: versão de card em 720 × 480 e ver
 | Fé e Oração | [Card](https://drive.google.com/file/d/1Bb_MVM4TIH0hXsKNCQ7RHqJR_8LpqTE1/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1g_0rkKdqjdqqFwXtPHm4Y1_W8gLQ9XSX/view?usp=drivesdk) |
 | Identidade.com | [Card](https://drive.google.com/file/d/16ZMBfdAzstlarLMDt1dlCZN071_jkfjW/view?usp=drivesdk) | [Banner](https://drive.google.com/file/d/1GYYxrRh0FZusuJ8qE6BqpYlbq-8YqAgH/view?usp=drivesdk) |
 
+Em 25/11/2026, a arte enviada pelo cliente com a marca **Fonte Notícias** foi aplicada ao card, aos detalhes e à vitrine. O catálogo passou a ter 24 capas oficiais.
+
 ## Organização e uso
 
 Arquivos em `public/assets/images/programs/`, com sufixos `-drive.webp` (card) e `-banner-drive.webp` (banner). As versões antigas substituídas foram removidas do projeto; as duas capas legadas ainda usadas permanecem. Originais e manifestos de conferência ficam fora do repositório.
@@ -38,7 +40,7 @@ Arquivos em `public/assets/images/programs/`, com sufixos `-drive.webp` (card) e
 
 ## Materiais ainda necessários
 
-- TOP 10 – Musical e Fonte Notícias: capas e banners correspondentes.
+- TOP 10 – Musical: capa e banner.
 - Sinopses e nomes dos apresentadores aprovados. Os dados não foram deduzidos das imagens.
 - Grade atual com horários, dias e validade: preencher `php/data/schedule.php`. Títulos devem coincidir com o catálogo; usar HH:MM, dias ISO 1–7 e datas YYYY-MM-DD. Fuso America/Sao_Paulo. Não publicar dados de exemplo.
 - História e fotografia: preencher `php/data/institutional.php`; imagens em `assets/images/institutional/`.
