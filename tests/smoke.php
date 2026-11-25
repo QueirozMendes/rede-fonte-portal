@@ -9,7 +9,7 @@ $checks = [
     'Uma única TV' => substr_count($html, 'id="tv-video"') === 1,
     'Abas disponíveis na home' => substr_count($html, 'data-day=') === 7,
     'Grade fora da home' => !str_contains($html, 'id="schedule-entries"'),
-    'Catálogo único com 27 programas' => substr_count($html, 'data-program-open=') === 27,
+    'Catálogo único com 29 programas' => substr_count($html, 'data-program-open=') === 29,
     'Institucional no final' => strpos($html, 'id="institucional"') > strpos($html, 'id="noticias"'),
     'Blocos duplicados removidos' => !str_contains($html, 'id="destaques"') && !str_contains($html, 'class="quick-strip"') && !str_contains($html, 'beliefs-ribbon'),
     'Notícias reais com fonte' => count($news['items']) === 2 && str_contains($html, $news['items'][0]['url']),
@@ -35,11 +35,11 @@ foreach ($renderedPages as $name => $rendered) {
         if (!isset($renderedPages[$target]) || (isset($parts['fragment']) && !str_contains($renderedPages[$target], 'id="' . $parts['fragment'] . '"'))) $checks['Assets, IDs e links entre páginas'] = false;
     }
 }
-$checks['Capas oficiais e fallback identificados'] = substr_count($html, 'class="broadcast-cover cover-') === 27 && substr_count($html, 'has-official-cover') === 26 && str_contains($html, 'ARTE PROVISÓRIA');
+$checks['Capas oficiais e fallback identificados'] = substr_count($html, 'class="broadcast-cover cover-') === 29 && substr_count($html, 'has-official-cover') === 28 && str_contains($html, 'ARTE PROVISÓRIA');
 $checks['Arte do Fonte Notícias nas duas páginas do catálogo'] = str_contains($html, 'fonte-noticias.jpg') && str_contains($renderedPages['tv'], 'fonte-noticias.jpg');
 $checks['Artes do Jornal da Fonte no catálogo'] = str_contains($html, 'jornal-da-fonte.jpg') && str_contains($renderedPages['tv'], 'jornal-da-fonte-banner.jpg');
 $checks['História preparada sem inventar fatos'] = str_contains($renderedPages['rede'], 'id="historia"') && str_contains($renderedPages['rede'], 'Conteúdo histórico em atualização.');
-$checks['Página TV abre detalhes de todos os programas'] = substr_count($renderedPages['tv'], 'data-program-open=') === 27;
+$checks['Página TV abre detalhes de todos os programas'] = substr_count($renderedPages['tv'], 'data-program-open=') === 29;
 $checks['Banner de vitrine sem horário inventado'] = str_contains($html, 'data-program-banner') && ($onAir['current'] ? str_contains($html, e($onAir['current']['program'])) : str_contains($html, 'CONHEÇA NOSSOS PROGRAMAS'));
 $checks['Comercial oficial preservado'] = str_contains($renderedPages['anuncie'], 'comercial@sistemafonte.com.br');
 $checks['Menu simplificado'] = !str_contains($html, 'institutional-menu') && str_contains($html, 'Rede Fonte News');

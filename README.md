@@ -18,7 +18,7 @@ A raiz web da hospedagem deve ser exclusivamente `public/`, mantendo o PHP inter
 - Menu direto: Início, A Rede Fonte, Fonte TV, Rede Fonte News, Anuncie e Contato. Botão da rádio permanece no cabeçalho fixo.
 - Rádio oficial sem autoplay. Abrir a TV pausa a rádio; iniciar a rádio pausa a TV. Um único elemento de vídeo é movido entre home e diálogo, sem duplicar streams.
 - TV: sinal fornecido pelo usuário em 07/11/2026 configurado como padrão, substituível por `TV_STREAM_URL`. Reprodução nativa ou HLS.js, prévia muda quando permitida e controles de áudio no diálogo. Redução de movimento/economia de dados evita autoplay da prévia. O funcionamento do sinal depende de formato, disponibilidade, CORS e validação do provedor.
-- Carrossel de 27 títulos do catálogo oficial, com detalhes por diálogo, capa oficial quando disponível, botão para assistir e Escape. Sem grade confirmada, os sete dias representam a seleção da interface; não filtram uma programação inventada.
+- Carrossel de 29 títulos do catálogo oficial, com detalhes por diálogo, capa oficial quando disponível, botão para assistir e Escape. Sem grade confirmada, os sete dias representam a seleção da interface; não filtram uma programação inventada.
 - Duas publicações reais do Rede Fonte News, com links para o portal. Endpoint `api/news.php` consulta a API pública e usa cache de cinco minutos em `var/cache/`. Em indisponibilidade, preserva o último resultado e sua data real. O navegador consulta ao carregar e periodicamente enquanto a página está visível.
 - Contato: abre um rascunho no aplicativo de e-mail do visitante; não envia nem armazena mensagens. Não há SMTP nesta entrega.
 
@@ -59,7 +59,7 @@ Validar também PHP com `php -l`. O workflow executa essas verificações e a ex
 
 ## Pendências oficiais
 
-- Capa de TOP 10 – Musical, sinopses e apresentadores. Já há 26 capas oficiais; ver `docs/conteudo-editorial.md`.
+- Capa de TOP 10 – Musical, sinopses e apresentadores. Já há 28 capas oficiais; ver `docs/conteudo-editorial.md`.
 - WhatsApp comercial aprovado para a Rede Fonte: definir `COMMERCIAL_WHATSAPP` com DDI e DDD. Sem ele, o CTA mantém a página de anúncio com telefone e e-mail oficiais. O WhatsApp da rádio não é presumido como comercial da TV.
 - Texto histórico e fotos oficiais mencionados na reunião. A página da TV agora usa o banner oficial. O espaço da história já tem a composição lateral solicitada; os campos permanecem sem conteúdo inventado.
 
