@@ -73,6 +73,8 @@
 .carousel-controls button:hover { background: #0b3b55; color: white; }
 .program-carousel { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 5px 2px 20px; scrollbar-width: thin; scrollbar-color: #92b6bd #e0e8eb; }
 .broadcast-program { display: block; flex: 0 0 calc((100% - 66px) / 4); min-width: 240px; scroll-snap-align: start; background: white; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.broadcast-program[hidden] { display: none; }
+.program-times { color: var(--muted); font-size: 12px; margin: -8px 0 15px; }
 .broadcast-program:hover { transform: translateY(-4px); box-shadow: 0 14px 25px #173d4b12; }
 .broadcast-cover { position: relative; isolation: isolate; overflow: hidden; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; gap: 25px; padding: 24px; color: #173c43; background: #bbd9d2; }
 .broadcast-cover > div { display: flex; justify-content: space-between; gap: 10px; font-size: 7px; letter-spacing: 1.5px; font-weight: 700; }

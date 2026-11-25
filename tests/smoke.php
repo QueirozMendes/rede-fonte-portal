@@ -7,6 +7,7 @@ $checks = [
     'Abertura da reunião' => str_contains($html, 'Bem-vindo à') && str_contains($html, '24 horas por dia'),
     'Rádio autorizada sem autoplay sonoro' => str_contains($html, 'id="radio-audio" preload="none"') && !preg_match('/<audio[^>]*autoplay/', $html),
     'Uma única TV' => substr_count($html, 'id="tv-video"') === 1,
+    'Abas disponíveis na home' => substr_count($html, 'data-day=') === 7,
     'Grade fora da home' => !str_contains($html, 'id="schedule-entries"'),
     'Catálogo único com 25 programas' => substr_count($html, 'data-program-open=') === 25,
     'Institucional no final' => strpos($html, 'id="institucional"') > strpos($html, 'id="noticias"'),

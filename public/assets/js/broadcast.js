@@ -197,11 +197,13 @@ if (tvDialog && tvStage && tvHomeDock && tvDialogDock && typeof tvDialog.showMod
 
 // Um único carrossel e um único diálogo, sem duplicar a programação.
 const programCarousel = document.querySelector('#program-carousel');
+const catalogCards = Array.from(programCarousel?.querySelectorAll('[data-program-open]') ?? []);
+let carouselSchedule = null;
 if (programCarousel) {
   document.querySelectorAll('[data-carousel-step]').forEach((button) => {
     button.hidden = false;
     button.addEventListener('click', () => {
-      const width = programCarousel.querySelector('.broadcast-program').getBoundingClientRect().width + 22;
+      const width = programCarousel.querySelector('.broadcast-program:not([hidden])').getBoundingClientRect().width + 22;
       programCarousel.scrollBy({ left: Number(button.dataset.carouselStep) * width, behavior: document.documentElement.classList.contains('reduce-motion') ? 'auto' : 'smooth' });
     });
   });
@@ -311,9 +313,12 @@ window.addEventListener('pagehide', () => { if (radioAudio) radioAudio.pause(); 
 // Grade editorial: somente eventos aprovados, dentro da validade e sem sobreposições.
 function renderScheduleDay(day) {
   const list = document.querySelector('#schedule-entries');
-  if (!list) return;
   const selectedDate = document.querySelectorAll('[data-day]')[day - 1]?.dataset.dayDate;
   const rows = approvedSchedule.filter((entry) => entry.date === selectedDate);
+  if (programCarousel) renderProgramCards(rows);
+  scheduleSection.querySelector('.schedule-subtitle').textContent = rows.length ? ' · horário de Brasília' : ' · horários em atualização';
+  scheduleSection.querySelector('.schedule-summary > span').textContent = rows.length ? 'Programas previstos para este dia' : 'Conheça o catálogo da emissora';
+  if (!list) return;
   list.replaceChildren();
   rows.forEach((entry) => {
     const program = Array.from(document.querySelectorAll('[data-detail-index]')).find((item) => item.dataset.title === entry.program);
@@ -333,8 +338,51 @@ function renderScheduleDay(day) {
     }
     list.append(button);
   });
-  scheduleSection.querySelector('.schedule-subtitle').textContent = rows.length ? ' · horário de Brasília' : ' · horários em atualização';
-  scheduleSection.querySelector('.schedule-summary > span').textContent = rows.length ? 'Programas previstos para este dia' : 'Conheça o catálogo da emissora';
+}
+function renderProgramCards(rows) {
+  const signature = JSON.stringify(rows.map(({ program, label }) => [program, label]));
+  if (signature === carouselSchedule) return;
+  carouselSchedule = signature;
+  const slots = new Map();
+  rows.forEach(({ program, label }) => {
+    if (!slots.has(program)) slots.set(program, []);
+    slots.get(program).push(label);
+  });
+  const cards = new Map(catalogCards.map((card) => [card.dataset.programOpen, card]));
+  catalogCards.forEach((card) => {
+    card.hidden = slots.size > 0 && !slots.has(card.dataset.programOpen);
+    card.querySelector('[data-card-times]').hidden = true;
+  });
+  const visibleCards = [];
+  slots.forEach((times, title) => {
+    let card = cards.get(title);
+    if (!card) {
+      card = document.createElement('article');
+      card.className = 'broadcast-program';
+      const cover = document.createElement('div');
+      cover.className = 'broadcast-cover cover-2';
+      cover.setAttribute('aria-hidden', 'true');
+      const artworkTitle = document.createElement('strong');
+      artworkTitle.textContent = title;
+      cover.append(artworkTitle);
+      const copy = document.createElement('div');
+      copy.className = 'broadcast-program-copy';
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const hours = document.createElement('p');
+      hours.className = 'program-times';
+      hours.dataset.cardTimes = '';
+      copy.append(heading, hours);
+      card.append(cover, copy);
+    }
+    const hours = card.querySelector('[data-card-times]');
+    hours.textContent = times.join(' · ');
+    hours.hidden = false;
+    visibleCards.push(card);
+  });
+  const remainingCards = catalogCards.filter((card) => !slots.has(card.dataset.programOpen));
+  programCarousel.replaceChildren(...visibleCards, ...remainingCards);
+  programCarousel.scrollLeft = 0;
 }
 function refreshOnAir() {
   if (!scheduleSection) return;
