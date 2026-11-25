@@ -343,19 +343,9 @@ function renderProgramCards(rows) {
   const signature = JSON.stringify(rows.map(({ program, label }) => [program, label]));
   if (signature === carouselSchedule) return;
   carouselSchedule = signature;
-  const slots = new Map();
-  rows.forEach(({ program, label }) => {
-    if (!slots.has(program)) slots.set(program, []);
-    slots.get(program).push(label);
-  });
   const cards = new Map(catalogCards.map((card) => [card.dataset.programOpen, card]));
-  catalogCards.forEach((card) => {
-    card.hidden = slots.size > 0 && !slots.has(card.dataset.programOpen);
-    card.querySelector('[data-card-times]').hidden = true;
-  });
-  const visibleCards = [];
-  slots.forEach((times, title) => {
-    let card = cards.get(title);
+  const scheduledCards = rows.map(({ program: title, label }) => {
+    let card = cards.get(title)?.cloneNode(true);
     if (!card) {
       card = document.createElement('article');
       card.className = 'broadcast-program';
@@ -376,12 +366,11 @@ function renderProgramCards(rows) {
       card.append(cover, copy);
     }
     const hours = card.querySelector('[data-card-times]');
-    hours.textContent = times.join(' · ');
+    hours.textContent = label;
     hours.hidden = false;
-    visibleCards.push(card);
+    return card;
   });
-  const remainingCards = catalogCards.filter((card) => !slots.has(card.dataset.programOpen));
-  programCarousel.replaceChildren(...visibleCards, ...remainingCards);
+  programCarousel.replaceChildren(...(scheduledCards.length ? scheduledCards : catalogCards));
   programCarousel.scrollLeft = 0;
 }
 function refreshOnAir() {
