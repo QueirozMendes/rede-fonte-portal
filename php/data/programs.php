@@ -32,4 +32,5 @@ return [
     26 => ['image' => 'assets/images/programs/programa-15-drive.webp', 'banner_image' => 'assets/images/programs/programa-15-banner-drive.webp', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     27 => ['image' => 'assets/images/programs/agro-nossa-terra.jpg', 'banner_image' => 'assets/images/programs/agro-nossa-terra-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
     28 => ['image' => 'assets/images/programs/goias-de-norte-a-sul.jpg', 'banner_image' => 'assets/images/programs/goias-de-norte-a-sul-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
+    29 => ['image' => 'assets/images/programs/the-bible.jpg', 'banner_image' => 'assets/images/programs/the-bible-banner.jpg', 'width' => 720, 'height' => 480, 'synopsis' => '', 'presenter' => ''],
 ];

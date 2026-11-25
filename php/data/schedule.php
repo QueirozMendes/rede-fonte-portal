@@ -4,7 +4,7 @@ declare(strict_types=1);
 return [
     'timezone' => 'America/Sao_Paulo',
     'recurring' => true,
-    'additional_titles' => ['Cine Fonte', 'Contagem Regressiva', 'De Tudo um Pouco', 'De bem com a vida', 'Fonte Esporte', 'Fonte da Vida Brasília', 'Fé e Oração', 'Gospel Show', 'Hora Extra', 'Hora da Saúde', 'Identidade.com', 'Manancial de Vida', 'Momento de Fé', 'Motivacional + Clips', 'Negócios com Propósito', 'Negócios com Propósitos', 'Placar Esportivo', 'Podk', 'Profetizando Vidas', 'Reservado', 'RFN Agro', 'Série The Bible', 'TIT Cast', 'Tio Uli', 'Tudo Junto & Misturado', 'Universo Politheia', 'Vida e Você', 'Viola na Fonte'],
+    'additional_titles' => ['Cine Fonte', 'Contagem Regressiva', 'De Tudo um Pouco', 'De bem com a vida', 'Fonte Esporte', 'Fonte da Vida Brasília', 'Fé e Oração', 'Gospel Show', 'Hora Extra', 'Hora da Saúde', 'Identidade.com', 'Manancial de Vida', 'Momento de Fé', 'Motivacional + Clips', 'Negócios com Propósito', 'Negócios com Propósitos', 'Placar Esportivo', 'Podk', 'Profetizando Vidas', 'Reservado', 'RFN Agro', 'TIT Cast', 'Tio Uli', 'Tudo Junto & Misturado', 'Universo Politheia', 'Vida e Você', 'Viola na Fonte'],
     'valid_from' => '2026-09-14',
     'valid_until' => '2099-12-31',
     'days' => [
@@ -166,7 +166,7 @@ return [
             ['program' => 'Fonte da Vida Brasília', 'start' => '09:30', 'end' => '10:00'],
             ['program' => 'Vida e Você', 'start' => '10:00', 'end' => '13:00'],
             ['program' => 'Motivacional + Clips', 'start' => '13:30', 'end' => '14:00'],
-            ['program' => 'Série The Bible', 'start' => '14:00', 'end' => '15:00'],
+            ['program' => 'The Bible', 'start' => '14:00', 'end' => '15:00'],
             ['program' => 'Tudo Junto & Misturado', 'start' => '15:00', 'end' => '16:00'],
             ['program' => 'Viola na Fonte', 'start' => '16:00', 'end' => '17:00'],
             ['program' => 'TIT Cast', 'start' => '17:00', 'end' => '18:00'],
