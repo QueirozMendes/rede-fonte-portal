@@ -19,5 +19,18 @@ $invalid = $fixture; $invalid['days'] = [1 => [['program' => 'Programa A', 'star
 $checks['Horário inválido e título desconhecido são rejeitados'] = schedule_events($invalid, $catalog, $now) === [];
 $invalid = $fixture; $invalid['valid_from'] = '2026-02-30';
 $checks['Data impossível não é normalizada silenciosamente'] = schedule_events($invalid, $catalog, $now) === [];
+$official = require dirname(__DIR__) . '/php/data/schedule.php';
+$officialTitles = array_unique(array_column(array_merge(...array_values($official['days'])), 'program'));
+foreach (range(1, 5) as $weekday) {
+    $date = new DateTimeImmutable('2026-12-' . (6 + $weekday), new DateTimeZone('America/Sao_Paulo'));
+    $actual = schedule_events($official, $officialTitles, $date);
+    foreach (['12:59' => 'Momento de Fé', '13:00' => 'Jornal da Fonte', '13:29' => 'Jornal da Fonte', '13:30' => 'Fonte Esporte', '13:59' => 'Fonte Esporte'] as $time => $title) {
+        [$hour, $minute] = array_map('intval', explode(':', $time));
+        $selected = on_air_programs($actual, $date->setTime($hour, $minute)->getTimestamp());
+        $checks['Grade oficial dia ' . $weekday . ' às ' . $time] = ($selected['current']['program'] ?? null) === $title;
+    }
+    $selected = on_air_programs($actual, $date->setTime(14, 0)->getTimestamp());
+    $checks['Programa das 14h preservado no dia ' . $weekday] = ($selected['current']['program'] ?? null) !== 'Fonte Esporte' && $selected['current'] !== null;
+}
 foreach ($checks as $name => $passed) echo ($passed ? 'PASS ' : 'FAIL ') . $name . PHP_EOL;
 exit(in_array(false, $checks, true) ? 1 : 0);
