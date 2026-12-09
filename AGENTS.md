@@ -1,5 +1,7 @@
 # Organização permanente deste projeto
 
+- Nos ZIPs de apresentação, a página inicial deve se chamar `index.html`. Exportar com esse nome e manter os links internos e as instruções de abertura consistentes.
+
 Preferência do cliente: manter todas as alterações organizadas por responsabilidade e tipo de arquivo.
 
 - `public/index.php` é apenas a entrada web. Não colocar layout ou regras de negócio nele.

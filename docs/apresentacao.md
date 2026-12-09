@@ -1,6 +1,6 @@
 # Apresentação da revisão — Rede Fonte
 
-Extraia todo o ZIP. Abra `fonte-tv-apresentacao.html` no navegador e mantenha `rede.html`, `tv.html`, `grade.html`, `anuncie.html` e `contato.html` na mesma pasta.
+Extraia todo o ZIP. Abra `index.html` no navegador e mantenha `rede.html`, `tv.html`, `grade.html`, `anuncie.html` e `contato.html` na mesma pasta.
 
 ## Roteiro
 
