@@ -156,3 +156,18 @@ body { text-rendering: optimizeLegibility; }
 }
 html.reduce-motion .banner-outgoing { display: none; }
 @media(prefers-reduced-motion: reduce) { html:not(.motion-user-opt-in) .banner-outgoing { display: none; } }
+
+/* Ritmo compacto: evita somar margens e padding excessivos ao lado da capa. */
+.program-banner-copy { padding: clamp(26px, 2.6vw, 40px); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.program-banner-copy .eyebrow { margin: 0; }
+.program-banner-copy h2 { margin: 16px 0; }
+.program-banner-copy > [data-banner-description] { margin: 0; line-height: 1.65; }
+.program-banner-actions { margin-top: 22px; gap: 20px; }
+.program-banner-copy .banner-controls { margin-top: 22px; padding-top: 18px; }
+.program-banner-copy > .banner-mode-note { margin-top: 12px; line-height: 1.6; }
+@media(max-width: 700px) {
+ .program-banner-copy { padding: 28px 24px; }
+ .program-banner-copy h2 { margin: 14px 0; }
+ .program-banner-actions { gap: 18px; }
+ .banner-controls { flex-wrap: wrap; }
+}
