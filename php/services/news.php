@@ -25,7 +25,7 @@ function latest_news(bool $refresh = false): array
     $cached = is_file($cacheFile) ? json_decode((string) file_get_contents($cacheFile), true) : null;
     $data = is_array($cached) && isset($cached['items']) ? $cached : $snapshot;
     $age = time() - (strtotime((string) ($data['fetched_at'] ?? '')) ?: 0);
-    if (!$refresh || ($age >= 0 && $age < 300)) return $data;
+    if (!$refresh || ($age >= 0 && $age < 30)) return $data;
     $context = stream_context_create(['http' => ['timeout' => 4, 'header' => "Accept: application/json\r\nUser-Agent: FonteTV-Portal/1.0\r\n", 'follow_location' => 0], 'ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
     $raw = @file_get_contents('https://redefontenews.com.br/wp-json/wp/v2/posts?per_page=2&_embed=1', false, $context, 0, 1500000);
     $posts = $raw !== false ? json_decode($raw, true) : null;

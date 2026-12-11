@@ -307,7 +307,8 @@ async function refreshNews() {
   } catch (_) { /* A última consulta real continua visível quando o portal está indisponível. */ }
   finally { clearTimeout(timeout); }
 }
-if (newsList) { refreshNews(); setInterval(refreshNews, 300000); }
+if (newsList) { refreshNews(); setInterval(refreshNews, 30000); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshNews(); });
 window.addEventListener('pagehide', () => { if (radioAudio) radioAudio.pause(); if (tvVideo) tvVideo.pause(); });
 
 // Grade editorial: somente eventos aprovados, dentro da validade e sem sobreposições.
