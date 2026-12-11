@@ -15,6 +15,7 @@ let radioRequest = 0;
 let hlsPlayer = null;
 let previewPaused = false;
 let tvMediaRecoveries = 0;
+let tvConnectionTimer = null;
 const heroPreview = document.querySelector('.cinematic-hero');
 const previewToggle = document.querySelector('[data-preview-toggle]');
 function updatePreviewUI() {
@@ -81,6 +82,7 @@ if (radioAudio) {
   });
 }
 function showTvUnavailable(message) {
+  clearTimeout(tvConnectionTimer);
   if (!tvStage) return;
   tvStage.classList.add('is-unavailable');
   const idle = tvStage.querySelector('.tv-idle');
@@ -103,6 +105,11 @@ function tryTvPreview() {
 function connectTv(retry = false) {
   const source = tvStage?.dataset.source;
   if (!tvVideo || !source) return;
+  clearTimeout(tvConnectionTimer);
+  tvConnectionTimer = setTimeout(() => {
+    if (tvVideo.readyState < 2) showTvUnavailable('A conexão demorou mais que o esperado. Tente conectar novamente.');
+  }, 18000);
+  tvVideo.preload = 'auto';
   if (retry) {
     if (hlsPlayer) { hlsPlayer.destroy(); hlsPlayer = null; }
     tvMediaRecoveries = 0;
@@ -111,7 +118,7 @@ function connectTv(retry = false) {
     tvStage.querySelector('[data-tv-status]').textContent = 'Conectando transmissão';
     tvStage.querySelector('[data-tv-message]').textContent = 'Conectando à Fonte TV…';
   }
-    if (/\.m3u8(?:\?|$)/i.test(source) && !tvVideo.canPlayType('application/vnd.apple.mpegurl')) {
+    if (/\.m3u8(?:\?|$)/i.test(source) && window.Hls && Hls.isSupported()) {
       if (window.Hls && Hls.isSupported()) {
         hlsPlayer = new Hls({ enableWorker: true, maxBufferLength: 20 });
         hlsPlayer.loadSource(source);
@@ -125,8 +132,10 @@ function connectTv(retry = false) {
         });
       } else showTvUnavailable('Este navegador não suporta o formato da transmissão.');
     } else {
-      tvVideo.src = source;
       tvVideo.addEventListener('loadedmetadata', tryTvPreview, { once: true });
+      tvVideo.src = source;
+      tvVideo.load();
+      tryTvPreview();
     }
   updatePreviewUI();
 }
@@ -150,6 +159,7 @@ if (tvVideo && tvStage) {
   if (source) {
     tvVideo.addEventListener('error', () => showTvUnavailable('Não foi possível conectar ao sinal. Tente novamente mais tarde.'));
     tvVideo.addEventListener('loadeddata', () => {
+      clearTimeout(tvConnectionTimer);
       tvStage.classList.remove('is-unavailable');
       tvVideo.hidden = false;
       tvStage.querySelector('.tv-idle').hidden = true;
