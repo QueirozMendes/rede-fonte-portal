@@ -54,6 +54,16 @@ if (typeof document !== 'undefined') {
       // Carrega antes da troca e evita que uma imagem lenta substitua o banner seguinte.
       const commit = (url) => {
         if (token !== changeToken) return;
+        banner.querySelectorAll('.banner-outgoing').forEach((layer) => layer.remove());
+        if (!reduced() && !image.hidden && image.getAttribute('src') && image.src !== url) {
+          const outgoing = image.cloneNode();
+          outgoing.removeAttribute('data-banner-image');
+          outgoing.className = 'banner-outgoing';
+          outgoing.alt = '';
+          outgoing.setAttribute('aria-hidden', 'true');
+          image.parentElement.append(outgoing);
+          outgoing.addEventListener('animationend', () => outgoing.remove(), { once: true });
+        }
         image.hidden = !url;
         if (url) { image.src = url; image.alt = 'Capa de ' + item.dataset.title; } else image.removeAttribute('src');
         banner.querySelector('[data-banner-art-note]').hidden = Boolean(url);
